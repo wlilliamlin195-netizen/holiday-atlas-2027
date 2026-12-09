@@ -24,21 +24,59 @@ const weekdayLabel = (date) => `周${WEEKDAYS[(dateObj(date).getDay() + 6) % 7]}
 const isoDate = (year, month, day) => `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 const countries = DB.countries;
 const countryById = new Map(countries.map((country) => [country.id, country]));
-const allRecords = countries.flatMap((country) => country.holidays.map((holiday) => ({
+const GEO_LABELS = [
+  "马德里+穆尔西亚", "中国香港", "中国台湾", "吉隆坡", "森美兰", "柔佛", "沙巴", "登嘉楼", "玻璃市", "吉打", "槟城", "彭亨", "马六甲", "吉兰丹", "砂拉越", "霹雳", "雪兰莪", "慕尼黑", "里斯本", "马德里", "穆尔西亚", "巴塞罗那",
+];
+const sourceRecords = countries.flatMap((country) => country.holidays.map((holiday) => ({
   ...holiday,
   country_id: country.id,
   country_zh: country.zh,
   country_en: country.en,
   region: country.region,
 })));
+
+function cleanText(value) {
+  return String(value ?? "").replace(/法定公共假期|非法定公共假期|法定假期|法定/g, "").replace(/\s*·\s*/g, " · ").trim();
+}
+
+function geoLabelFor(record) {
+  const country = countryById.get(record.country_id);
+  const raw = String(record.country_zh_raw || "").trim();
+  const base = String(country?.zh || "").trim();
+  if (raw && raw !== base) {
+    const suffix = raw.replace(new RegExp(`^${base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*[-－—]?\\s*`), "").trim();
+    if (suffix && suffix !== "全国") return suffix;
+  }
+  const contextualText = `${record.scope_detail || ""} ${record.remark || ""}`;
+  return GEO_LABELS.find((label) => contextualText.includes(label)) || "";
+}
+
+const allRecords = sourceRecords.map((record) => ({
+  ...record,
+  geo: geoLabelFor(record),
+  profileKey: `${record.country_id}::全国`,
+  profileLabel: record.country_zh,
+}));
+const profiles = countries.map((country) => ({
+  key: `${country.id}::全国`,
+  countryId: country.id,
+  countryZh: country.zh,
+  countryEn: country.en,
+  region: country.region,
+  geo: "",
+  label: country.zh,
+  records: allRecords.filter((record) => record.country_id === country.id),
+}));
+const profileByKey = new Map(profiles.map((profile) => [profile.key, profile]));
 const globeLocations = Object.fromEntries(countries.filter((country) => country.location).map((country) => [country.id, country.location]));
 
 let selectedId = countryById.has("cn-hk") ? "cn-hk" : countries[0]?.id;
+let selectedProfileKey = `${selectedId}::全国`;
 let selectedCountryDate = null;
 let selectedRegion = "全球";
 let selectedGlobalDate = firstHolidayDate("全球") || `${YEAR}-01-01`;
 let selectedGlobalMonth = dateObj(selectedGlobalDate).getMonth();
-let detailFilters = { country: "", month: "", scope: "", query: "" };
+let detailFilters = { profile: "", month: "", scope: "", query: "" };
 
 function isWorkday(item) {
   return Boolean(item.workday) || item.off === false;
@@ -48,9 +86,9 @@ function isAdjustment(item) {
   return !isWorkday(item) && (Boolean(item.adjustment) || /替代休息日|替代公休日|调休休息日|补假|补休|共同休假|振替休日|substitut|replacement|observed|in lieu/i.test(`${item.name} ${item.kind}`));
 }
 
-function holidayMap(country) {
+function holidayMap(records) {
   const map = new Map();
-  country.holidays.forEach((item) => {
+  records.forEach((item) => {
     if (!map.has(item.date)) map.set(item.date, []);
     map.get(item.date).push(item);
   });
@@ -65,8 +103,42 @@ function firstHolidayDate(region = selectedRegion) {
   return regionRecords(region).map((record) => record.date).sort()[0] || null;
 }
 
-function countrySearchText(country) {
-  return `${country.zh} ${country.en} ${country.region} ${country.id} ${(country.search_terms || []).join(" ")}`.toLowerCase();
+function profileSearchText(profile) {
+  const country = countryById.get(profile.countryId);
+  return `${profile.label} ${profile.countryEn} ${profile.region} ${profile.countryId} ${(country?.search_terms || []).join(" ")}`.toLowerCase();
+}
+
+function profilesForRegion(region = selectedRegion) {
+  return profiles.filter((profile) => region === "全球" || profile.region === region);
+}
+
+function profileRecords(profileKey = selectedProfileKey) {
+  return profileByKey.get(profileKey)?.records || [];
+}
+
+function displayDetails(item) {
+  return [
+    cleanText(item.kind),
+    item.geo ? `区域：${cleanText(item.geo)}` : "",
+    cleanText(item.scope),
+    cleanText(item.scope_detail),
+    cleanText(item.remark),
+  ].filter(Boolean).join(" · ");
+}
+
+function recordScopeLabels(item) {
+  return [
+    item.geo ? `区域：${cleanText(item.geo)}` : "",
+    item.scope && item.scope !== "全部员工适用" ? cleanText(item.scope) : "",
+    item.scope_detail ? cleanText(item.scope_detail) : "",
+  ].filter(Boolean);
+}
+
+function scopeMarker(items) {
+  const markers = [...new Set(items.flatMap(recordScopeLabels))];
+  if (!markers.length) return "";
+  const hasRegionalDifference = items.some((item) => item.geo);
+  return `<span class="scope-mark" title="${esc(markers.join("；"))}">${hasRegionalDifference ? "区域" : "范围"}</span>`;
 }
 
 function updateStaticCounts() {
@@ -84,25 +156,29 @@ function updateStaticCounts() {
 function renderQuick() {
   const preferred = ["cn-hk", "tw", "jp", "kr", "au", "sg", "de", "fr"];
   const ids = preferred.filter((id) => countryById.has(id)).slice(0, 6);
-  $("#quickSearches").innerHTML = ids.map((id) => `<button type="button" data-id="${id}">${esc(countryById.get(id).zh)}</button>`).join("");
-  $("#quickSearches").querySelectorAll("button").forEach((button) => {
+  const quick = $("#quickSearches");
+  if (!quick) return;
+  quick.innerHTML = ids.map((id) => `<button type="button" data-id="${id}">${esc(countryById.get(id).zh)}</button>`).join("");
+  quick.querySelectorAll("button").forEach((button) => {
     button.addEventListener("click", () => selectCountry(button.dataset.id, { scroll: true }));
   });
 }
 
 function renderSuggestions(query) {
+  const suggestions = $("#suggestions");
+  if (!suggestions) return;
   const normalized = query.trim().toLowerCase();
   if (!normalized) {
-    $("#suggestions").classList.remove("open");
+    suggestions.classList.remove("open");
     return;
   }
-  const matches = countries.filter((country) => countrySearchText(country).includes(normalized)).slice(0, 8);
-  $("#suggestions").innerHTML = matches.length
-    ? matches.map((country) => `<button class="suggestion" type="button" data-id="${country.id}"><span><strong>${esc(country.zh)}</strong><small> · ${esc(country.en)}</small></span><small>${esc(country.region)}</small></button>`).join("")
-    : '<div class="empty">没有匹配的国家，请尝试中文名或英文名。</div>';
-  $("#suggestions").classList.add("open");
-  $("#suggestions").querySelectorAll(".suggestion").forEach((button) => {
-    button.addEventListener("click", () => selectCountry(button.dataset.id, { scroll: true }));
+  const matches = profilesForRegion(selectedRegion).filter((profile) => profileSearchText(profile).includes(normalized)).slice(0, 8);
+  suggestions.innerHTML = matches.length
+    ? matches.map((profile) => `<button class="suggestion" type="button" data-profile="${esc(profile.key)}"><span><strong>${esc(profile.label)}</strong><small> · ${esc(profile.countryEn)}</small></span><small>${esc(profile.region)}</small></button>`).join("")
+    : '<div class="empty">当前地区没有匹配的国家 / 地区。</div>';
+  suggestions.classList.add("open");
+  suggestions.querySelectorAll(".suggestion").forEach((button) => {
+    button.addEventListener("click", () => selectProfile(button.dataset.profile, { scroll: true }));
   });
 }
 
@@ -112,46 +188,11 @@ function holidayBadge(item) {
   return `<span class="badge badge-off">${item.off ? "需要放假" : "普通日期"}</span>`;
 }
 
-function legalLabel(item) {
-  if (item.legal === true) return "法定";
-  if (item.legal === false) return "非法定";
-  return "未标注";
-}
-
-function renderCountry(country) {
-  const confirmedByDate = new Map();
-  country.holidays.filter((item) => item.off && !item.optional).forEach((item) => {
-    confirmedByDate.set(item.date, Math.max(confirmedByDate.get(item.date) || 0, item.duration === "half" ? 0.5 : 1));
-  });
-  const offCount = [...confirmedByDate.values()].reduce((sum, value) => sum + value, 0);
-  const weekendCount = new Set(country.holidays.filter((item) => [0, 6].includes(dateObj(item.date).getDay())).map((item) => item.date)).size;
-  const adjustmentCount = country.holidays.filter((item) => isAdjustment(item) || isWorkday(item)).length;
-  $("#selectedCountryName").textContent = country.zh;
-  $("#selectedCountryEn").textContent = `${country.en} · ${YEAR}`;
-  $("#selectedRegion").textContent = country.region;
-  $("#holidayCount").textContent = country.holidays.length;
-  $("#dayOffCount").textContent = offCount;
-  $("#weekendCount").textContent = weekendCount;
-  $("#adjustmentCount").textContent = adjustmentCount;
-  $("#heroHolidayCount").textContent = offCount;
-  $("#countryNote").textContent = country.note;
-  $("#adjustmentNote").textContent = "法定性、适用范围和备注均按 2027 数据底表原值展示。";
-  $("#calendarCountry").textContent = `${country.zh} · ${YEAR}`;
-  $("#holidayList").innerHTML = country.holidays.slice().sort((a, b) => a.date.localeCompare(b.date)).map((item) => {
-    const details = [item.kind, item.scope, item.scope_detail, item.remark].filter(Boolean).join(" · ");
-    return `<div class="holiday-row"><div class="holiday-date"><strong>${dateObj(item.date).getDate()}</strong><span>${dateObj(item.date).getMonth() + 1}月 · ${weekdayLabel(item.date)}</span></div><div><div class="holiday-title">${esc(item.name)}</div><div class="holiday-sub">${esc(details)}</div></div><div class="holiday-badges">${holidayBadge(item)}${isAdjustment(item) ? '<span class="badge badge-adjustment">调休 / 补假</span>' : ""}${item.approx ? '<span class="badge badge-approx">待确认</span>' : ""}</div></div>`;
-  }).join("");
-  const now = new Date();
-  const todayKey = now.getFullYear() === YEAR ? isoDate(YEAR, now.getMonth(), now.getDate()) : `${YEAR}-01-01`;
-  const offItems = country.holidays.filter((item) => item.off).sort((a, b) => a.date.localeCompare(b.date));
-  const next = offItems.find((item) => item.date >= todayKey) || offItems[0];
-  $("#nextHoliday").innerHTML = next
-    ? `<span class="next-icon">✦</span><div><strong>${esc(next.name)}</strong><span>${dateLabel(next.date)} · ${weekdayLabel(next.date)}</span></div>`
-    : '<span class="next-icon">✦</span><div><strong>暂无记录</strong><span>当前数据表没有记录</span></div>';
-}
-
-function renderCountryCalendar(country) {
-  const map = holidayMap(country);
+function renderProfileCalendar(profile) {
+  const records = profile.records;
+  const map = holidayMap(records);
+  $("#calendarCountry").textContent = `${profile.label} · ${YEAR}`;
+  $("#calendarProfileHint").textContent = "区域差异和员工范围显示在日期标记上";
   $("#calendarGrid").innerHTML = MONTHS.map((monthName, month) => {
     const firstDay = new Date(YEAR, month, 1);
     const daysInMonth = new Date(YEAR, month + 1, 0).getDate();
@@ -161,8 +202,8 @@ function renderCountryCalendar(country) {
       const date = isoDate(YEAR, month, index + 1);
       const items = map.get(date) || [];
       const classes = ["day", items.length ? "is-holiday" : "", items.some((item) => item.approx || item.optional) ? "is-approx" : "", items.some(isAdjustment) ? "is-adjustment" : "", items.some(isWorkday) ? "is-workday" : "", selectedCountryDate === date ? "is-selected" : ""].filter(Boolean).join(" ");
-      const title = items.length ? items.map((item) => item.name).join(" / ") : `${monthName}${index + 1}日`;
-      return `<button class="${classes}" data-date="${date}" title="${esc(title)}" aria-label="${esc(title)}">${index + 1}${items.length ? '<i class="dot"></i>' : ""}</button>`;
+       const title = items.length ? items.map((item) => `${item.name}${recordScopeLabels(item).length ? `（${recordScopeLabels(item).join("；")}）` : ""}`).join(" / ") : `${monthName}${index + 1}日`;
+       return `<button class="${classes}" data-date="${date}" title="${esc(title)}" aria-label="${esc(title)}">${index + 1}${items.length ? '<i class="dot"></i>' : ""}${scopeMarker(items)}</button>`;
     }).join("");
     return `<article class="month"><div class="month-head"><strong>${monthName}</strong><span>${YEAR}</span></div><div class="weekdays">${WEEKDAYS.map((day) => `<span class="weekday">${day}</span>`).join("")}</div><div class="month-days">${blanks}${days}</div></article>`;
   }).join("");
@@ -170,26 +211,41 @@ function renderCountryCalendar(country) {
     button.addEventListener("click", () => {
       selectedCountryDate = button.dataset.date;
       const items = map.get(selectedCountryDate) || [];
-      $("#calendarDetail").innerHTML = items.length
-        ? `<strong>${dateLabel(selectedCountryDate)} · ${weekdayLabel(selectedCountryDate)}</strong>　${items.map((item) => esc(item.name)).join("；")}`
+       const details = items.map((item) => `${item.name}${recordScopeLabels(item).length ? `（${recordScopeLabels(item).join("；")}）` : ""}`).join("；");
+       $("#calendarDetail").innerHTML = items.length
+         ? `<strong>${dateLabel(selectedCountryDate)} · ${weekdayLabel(selectedCountryDate)}</strong>　${esc(details)}`
         : `${dateLabel(selectedCountryDate)} · ${weekdayLabel(selectedCountryDate)}　这一天没有记录。`;
-      renderCountryCalendar(country);
+       renderProfileCalendar(profile);
     });
   });
 }
 
-function selectCountry(id, { scroll = false } = {}) {
+function selectCountry(id, { scroll = false, syncRegion = true } = {}) {
   if (!countryById.has(id)) return;
-  selectedId = id;
-  selectedCountryDate = null;
   const country = countryById.get(id);
-  $("#countrySearch").value = country.zh;
-  $("#suggestions").classList.remove("open");
-  renderCountry(country);
-  renderCountryCalendar(country);
-  document.querySelectorAll(".map-dot").forEach((dot) => dot.classList.toggle("active", dot.dataset.country === id));
+  if (syncRegion && selectedRegion !== country.region) {
+    selectedRegion = country.region;
+    renderRegionFilter();
+  }
+  const fallback = profileByKey.get(`${id}::全国`);
+  if (fallback) selectProfile(fallback.key, { scroll });
+}
+
+function selectProfile(profileKey, { scroll = false } = {}) {
+  const profile = profileByKey.get(profileKey);
+  if (!profile) return;
+  selectedProfileKey = profile.key;
+  selectedId = profile.countryId;
+  selectedCountryDate = null;
+  $("#calendarCountrySearch").value = profile.label;
+  $("#calendarSuggestions").classList.remove("open");
+  renderProfileCalendar(profile);
+  detailFilters.profile = profile.key;
+  renderDetailFilters();
+  renderDetailTable();
+  document.querySelectorAll(".map-dot").forEach((dot) => dot.classList.toggle("active", dot.dataset.country === profile.countryId));
   if (typeof drawGlobe === "function") drawGlobe();
-  if (scroll) $("#countryTitle").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (scroll) $("#calendar").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function renderMapDots() {
@@ -203,12 +259,26 @@ function regionCountryList(region) {
   return countries.filter((country) => region === "全球" || country.region === region);
 }
 
+function renderCalendarSuggestions(query = "") {
+  const normalized = query.trim().toLowerCase();
+  const available = profilesForRegion(selectedRegion);
+  const matches = (normalized ? available.filter((profile) => profileSearchText(profile).includes(normalized)) : available).slice(0, 12);
+  $("#calendarSuggestions").innerHTML = matches.length
+    ? matches.map((profile) => `<button class="suggestion" type="button" data-profile="${esc(profile.key)}"><span><strong>${esc(profile.label)}</strong><small> · ${esc(profile.countryEn)}</small></span></button>`).join("")
+    : '<div class="empty">当前地区没有匹配的国家 / 地区。</div>';
+  $("#calendarSuggestions").classList.toggle("open", Boolean(normalized));
+  $("#calendarSuggestions").querySelectorAll("[data-profile]").forEach((button) => {
+    button.addEventListener("click", () => selectProfile(button.dataset.profile, { scroll: false }));
+  });
+}
+
 function renderRegionFilter() {
   const regions = ["全球", ...DB.metadata.regions];
   $("#regionFilter").innerHTML = regions.map((region) => `<option value="${esc(region)}">${esc(region === "全球" ? "全球（全部国家/地区）" : region)}</option>`).join("");
   $("#regionFilter").value = selectedRegion;
   const selected = regionCountryList(selectedRegion);
   $("#regionSummary").textContent = `包含 ${selected.length} 个国家/地区：${selected.map((country) => country.zh).join("、")}`;
+  renderCalendarSuggestions();
 }
 
 function globalDateMap(records = regionRecords()) {
@@ -263,22 +333,23 @@ function renderGlobalDayDetails() {
   const countryCount = new Set(items.map((item) => item.country_id)).size;
   $("#globalDetailDate").textContent = `${YEAR}年${dateLabel(selectedGlobalDate)}`;
   $("#globalDetailStats").textContent = `${weekdayLabel(selectedGlobalDate)} · ${countryCount} 个国家/地区休假 · ${items.length} 条假期记录`;
-  $("#globalDayList").innerHTML = items.length ? items.map((item) => `<article class="global-detail-row"><div class="global-detail-country"><strong>${esc(item.country_zh)}</strong><span>${esc(item.region)}</span></div><div><h4>${esc(item.name)}</h4><p>${esc([item.kind, item.scope, item.scope_detail, item.remark].filter(Boolean).join(" · "))}</p></div><div class="global-detail-tags"><span>${legalLabel(item)}</span><span>${esc(item.scope)}</span></div></article>`).join("") : `<div class="global-empty">${selectedRegion === "全球" ? "全球" : selectedRegion}范围内当日无公共假期</div>`;
+  $("#globalDayList").innerHTML = items.length ? items.map((item) => `<article class="global-detail-row"><div class="global-detail-country"><strong>${esc(item.country_zh)}</strong><span>${esc(item.region)}</span></div><div><h4>${esc(item.name)}</h4><p>${esc(displayDetails(item))}</p></div><div class="global-detail-tags"><span>${esc(item.scope || "")}</span></div></article>`).join("") : `<div class="global-empty">${selectedRegion === "全球" ? "全球" : selectedRegion}范围内当日无公共假期</div>`;
 }
 
 function renderDetailFilters() {
-  const availableCountries = regionCountryList(selectedRegion);
-  $("#detailCountryFilter").innerHTML = `<option value="">全部国家/地区</option>${availableCountries.map((country) => `<option value="${country.id}">${esc(country.zh)}</option>`).join("")}`;
-  $("#detailCountryFilter").value = detailFilters.country;
+  const availableProfiles = profilesForRegion(selectedRegion);
+  $("#detailCountryFilter").innerHTML = `<option value="">全部国家/地区</option>${availableProfiles.map((profile) => `<option value="${esc(profile.key)}">${esc(profile.label)}</option>`).join("")}`;
+  if (!availableProfiles.some((profile) => profile.key === detailFilters.profile)) detailFilters.profile = "";
+  $("#detailCountryFilter").value = detailFilters.profile;
 }
 
 function filteredDetailRecords() {
   const query = detailFilters.query.trim().toLowerCase();
   return regionRecords().filter((record) => {
-    if (detailFilters.country && record.country_id !== detailFilters.country) return false;
+    if (detailFilters.profile && record.profileKey !== detailFilters.profile) return false;
     if (detailFilters.month && dateObj(record.date).getMonth() + 1 !== Number(detailFilters.month)) return false;
     if (detailFilters.scope && record.scope !== detailFilters.scope) return false;
-    if (query && !`${record.name} ${record.country_zh} ${record.country_en}`.toLowerCase().includes(query)) return false;
+    if (query && !`${record.name} ${record.country_zh} ${record.country_en} ${record.profileLabel} ${record.scope_detail || ""}`.toLowerCase().includes(query)) return false;
     return true;
   }).sort((a, b) => a.date.localeCompare(b.date) || a.country_zh.localeCompare(b.country_zh, "zh-CN"));
 }
@@ -287,13 +358,16 @@ function renderDetailTable() {
   const records = filteredDetailRecords();
   const shown = records.slice(0, 200);
   $("#detailCount").textContent = `共 ${records.length} 条`;
-  $("#detailTableBody").innerHTML = shown.map((item) => `<tr><td>${esc(item.country_zh)}</td><td>${esc(item.region)}</td><td>${esc(item.name)}</td><td>${esc(item.date)}</td><td><span class="table-pill ${item.legal === false ? "nonlegal" : "legal"}">${item.legal === true ? "是" : item.legal === false ? "否" : "未标注"}</span></td><td>${esc(item.scope)}</td><td>${esc(item.scope_detail || "-")}</td><td>${esc(item.remark || "-")}</td></tr>`).join("");
+  $("#detailTableBody").innerHTML = shown.map((item) => {
+    const scopeDetails = [item.geo ? `区域：${cleanText(item.geo)}` : "", cleanText(item.scope_detail), cleanText(item.remark)].filter(Boolean).join("；");
+    return `<tr><td>${esc(item.profileLabel)}</td><td>${esc(item.region)}</td><td>${esc(item.name)}</td><td>${esc(item.date)}</td><td>${esc(cleanText(item.scope) || "-")}</td><td>${esc(scopeDetails || "-")}</td><td>${esc(cleanText(item.remark) || "-")}</td></tr>`;
+  }).join("");
   $("#detailOverflow").textContent = records.length > 200 ? `还有 ${records.length - 200} 条，请缩小筛选范围` : "";
 }
 
 function applyRegion(region) {
   selectedRegion = region;
-  detailFilters.country = "";
+  detailFilters.profile = "";
   selectedGlobalDate = firstHolidayDate(region) || `${YEAR}-01-01`;
   selectedGlobalMonth = dateObj(selectedGlobalDate).getMonth();
   renderRegionFilter();
@@ -301,19 +375,25 @@ function applyRegion(region) {
   renderGlobalDayDetails();
   renderDetailFilters();
   renderDetailTable();
+  const availableProfiles = profilesForRegion(selectedRegion);
+  const nextProfile = availableProfiles.find((profile) => profile.countryId === selectedId) || availableProfiles[0];
+  if (nextProfile) selectProfile(nextProfile.key);
 }
 
 function bindControls() {
-  $("#countrySearch").addEventListener("input", (event) => renderSuggestions(event.target.value));
-  $("#searchForm").addEventListener("submit", (event) => {
+  $("#calendarCountrySearch").addEventListener("input", (event) => renderCalendarSuggestions(event.target.value));
+  $("#calendarSearchForm").addEventListener("submit", (event) => {
     event.preventDefault();
-    const query = $("#countrySearch").value.trim().toLowerCase();
-    const match = countries.find((country) => countrySearchText(country).includes(query));
-    if (match) selectCountry(match.id, { scroll: true });
-    else renderSuggestions(query);
+    const query = $("#calendarCountrySearch").value.trim().toLowerCase();
+    const match = profilesForRegion(selectedRegion).find((profile) => profileSearchText(profile).includes(query));
+    if (match) selectProfile(match.key, { scroll: false });
+    else renderCalendarSuggestions(query);
   });
   document.addEventListener("click", (event) => {
-    if (!event.target.closest(".search-box")) $("#suggestions").classList.remove("open");
+    if (!event.target.closest(".search-box")) {
+      $("#suggestions")?.classList.remove("open");
+      $("#calendarSuggestions")?.classList.remove("open");
+    }
   });
   $("#regionFilter").addEventListener("change", (event) => applyRegion(event.target.value));
   $("#globalPrevMonth").addEventListener("click", () => {
@@ -330,7 +410,7 @@ function bindControls() {
     renderGlobalCalendar();
     renderGlobalDayDetails();
   });
-  $("#detailCountryFilter").addEventListener("change", (event) => { detailFilters.country = event.target.value; renderDetailTable(); });
+  $("#detailCountryFilter").addEventListener("change", (event) => { detailFilters.profile = event.target.value; renderDetailTable(); if (event.target.value) selectProfile(event.target.value); });
   $("#detailMonthFilter").addEventListener("change", (event) => { detailFilters.month = event.target.value; renderDetailTable(); });
   $("#detailScopeFilter").addEventListener("change", (event) => { detailFilters.scope = event.target.value; renderDetailTable(); });
   $("#detailSearch").addEventListener("input", (event) => { detailFilters.query = event.target.value; renderDetailTable(); });
@@ -340,7 +420,7 @@ updateStaticCounts();
 renderQuick();
 renderMapDots();
 initGlobe();
-selectCountry(selectedId);
+selectCountry(selectedId, { syncRegion: false });
 renderRegionFilter();
 renderGlobalCalendar();
 renderGlobalDayDetails();
