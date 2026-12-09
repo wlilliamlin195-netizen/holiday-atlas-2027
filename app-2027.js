@@ -51,21 +51,35 @@ function geoLabelFor(record) {
   return GEO_LABELS.find((label) => contextualText.includes(label)) || "";
 }
 
-const allRecords = sourceRecords.map((record) => ({
+const baseRecords = sourceRecords.map((record) => ({
   ...record,
   geo: geoLabelFor(record),
+}));
+const profiles = countries.flatMap((country) => {
+  const countryRecords = baseRecords.filter((record) => record.country_id === country.id);
+  const regionalLabels = [...new Set(countryRecords.map((record) => record.geo).filter(Boolean))];
+  const nationalLabel = regionalLabels.length ? `${country.zh} · 全国` : country.zh;
+  const definitions = [
+    { key: `${country.id}::全国`, geo: "", label: nationalLabel, type: "national" },
+    ...regionalLabels.map((geo) => ({ key: `${country.id}::${geo}`, geo, label: `${country.zh} · ${geo}`, type: "regional" })),
+  ];
+  return definitions.map((definition) => ({
+    key: definition.key,
+    countryId: country.id,
+    countryZh: country.zh,
+    countryEn: country.en,
+    region: country.region,
+    geo: definition.geo,
+    label: definition.label,
+    records: countryRecords
+      .filter((record) => definition.type === "national" ? !record.geo : !record.geo || record.geo === definition.geo)
+      .map((record) => ({ ...record, profileKey: definition.key, profileLabel: definition.label })),
+  }));
+});
+const allRecords = baseRecords.map((record) => ({
+  ...record,
   profileKey: `${record.country_id}::全国`,
   profileLabel: record.country_zh,
-}));
-const profiles = countries.map((country) => ({
-  key: `${country.id}::全国`,
-  countryId: country.id,
-  countryZh: country.zh,
-  countryEn: country.en,
-  region: country.region,
-  geo: "",
-  label: country.zh,
-  records: allRecords.filter((record) => record.country_id === country.id),
 }));
 const profileByKey = new Map(profiles.map((profile) => [profile.key, profile]));
 const globeLocations = Object.fromEntries(countries.filter((country) => country.location).map((country) => [country.id, country.location]));
@@ -105,7 +119,7 @@ function firstHolidayDate(region = selectedRegion) {
 
 function profileSearchText(profile) {
   const country = countryById.get(profile.countryId);
-  return `${profile.label} ${profile.countryEn} ${profile.region} ${profile.countryId} ${(country?.search_terms || []).join(" ")}`.toLowerCase();
+  return `${profile.label} ${profile.countryEn} ${profile.region} ${profile.geo} ${profile.countryId} ${(country?.search_terms || []).join(" ")}`.toLowerCase();
 }
 
 function profilesForRegion(region = selectedRegion) {
@@ -259,14 +273,14 @@ function regionCountryList(region) {
   return countries.filter((country) => region === "全球" || country.region === region);
 }
 
-function renderCalendarSuggestions(query = "") {
+function renderCalendarSuggestions(query = "", open = true) {
   const normalized = query.trim().toLowerCase();
   const available = profilesForRegion(selectedRegion);
-  const matches = (normalized ? available.filter((profile) => profileSearchText(profile).includes(normalized)) : available).slice(0, 12);
+  const matches = normalized ? available.filter((profile) => profileSearchText(profile).includes(normalized)) : available;
   $("#calendarSuggestions").innerHTML = matches.length
-    ? matches.map((profile) => `<button class="suggestion" type="button" data-profile="${esc(profile.key)}"><span><strong>${esc(profile.label)}</strong><small> · ${esc(profile.countryEn)}</small></span></button>`).join("")
+    ? matches.map((profile) => `<button class="suggestion" type="button" data-profile="${esc(profile.key)}"><span><strong>${esc(profile.label)}</strong><small> · ${esc(profile.countryEn)}</small></span><small>${esc(profile.geo ? `区域选项 · ${profile.geo}` : "全国选项")}</small></button>`).join("")
     : '<div class="empty">当前地区没有匹配的国家 / 地区。</div>';
-  $("#calendarSuggestions").classList.toggle("open", Boolean(normalized));
+  $("#calendarSuggestions").classList.toggle("open", open);
   $("#calendarSuggestions").querySelectorAll("[data-profile]").forEach((button) => {
     button.addEventListener("click", () => selectProfile(button.dataset.profile, { scroll: false }));
   });
@@ -278,7 +292,7 @@ function renderRegionFilter() {
   $("#regionFilter").value = selectedRegion;
   const selected = regionCountryList(selectedRegion);
   $("#regionSummary").textContent = `包含 ${selected.length} 个国家/地区：${selected.map((country) => country.zh).join("、")}`;
-  renderCalendarSuggestions();
+  renderCalendarSuggestions("", false);
 }
 
 function globalDateMap(records = regionRecords()) {
@@ -345,7 +359,8 @@ function renderDetailFilters() {
 
 function filteredDetailRecords() {
   const query = detailFilters.query.trim().toLowerCase();
-  return regionRecords().filter((record) => {
+  const records = detailFilters.profile ? profileRecords(detailFilters.profile) : regionRecords();
+  return records.filter((record) => {
     if (detailFilters.profile && record.profileKey !== detailFilters.profile) return false;
     if (detailFilters.month && dateObj(record.date).getMonth() + 1 !== Number(detailFilters.month)) return false;
     if (detailFilters.scope && record.scope !== detailFilters.scope) return false;
@@ -382,6 +397,7 @@ function applyRegion(region) {
 
 function bindControls() {
   $("#calendarCountrySearch").addEventListener("input", (event) => renderCalendarSuggestions(event.target.value));
+  $("#calendarCountrySearch").addEventListener("focus", () => renderCalendarSuggestions("", true));
   $("#calendarSearchForm").addEventListener("submit", (event) => {
     event.preventDefault();
     const query = $("#calendarCountrySearch").value.trim().toLowerCase();
