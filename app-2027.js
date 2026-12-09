@@ -398,6 +398,7 @@ function applyRegion(region) {
 function bindControls() {
   $("#calendarCountrySearch").addEventListener("input", (event) => renderCalendarSuggestions(event.target.value));
   $("#calendarCountrySearch").addEventListener("focus", () => renderCalendarSuggestions("", true));
+  $("#calendarCountrySearch").addEventListener("click", () => renderCalendarSuggestions("", true));
   $("#calendarSearchForm").addEventListener("submit", (event) => {
     event.preventDefault();
     const query = $("#calendarCountrySearch").value.trim().toLowerCase();
