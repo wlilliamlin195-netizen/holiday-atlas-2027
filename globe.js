@@ -34,7 +34,7 @@ const trackedCountryByIso = {
   MYS: "my", NOR: "no", OMN: "om", PAK: "pk", PER: "pe", PHL: "ph",
   POL: "pl", PRT: "pt", QAT: "qa", ROU: "ro", RUS: "ru", SGP: "sg",
   SRB: "rs", SVK: "sk", SWE: "se", THA: "th", TUN: "tn", TUR: "tr",
-  TWN: "tw", VEN: "ve", VNM: "vn",
+  CHN: "cn-mainland", GRC: "gr", IRQ: "iq", TWN: "tw", UKR: "ua", VEN: "ve", VNM: "vn",
 };
 
 function wrapLongitude(value) {
