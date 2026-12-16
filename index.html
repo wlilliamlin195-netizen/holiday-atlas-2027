@@ -78,6 +78,45 @@ label{color:#53645b;font-size:12px;font-weight:800}input,select,textarea{width:1
 @media(max-width:980px){.calendar-map-layout{grid-template-columns:1fr}.region-filter-control{max-width:none}}
 @media(max-width:680px){.updated-chip{display:none}.region-filter{grid-template-columns:1fr}.region-filter-control{width:100%;min-width:0}}
 </style>
+<style>
+.hero-global .region-filter{position:relative;grid-template-columns:92px 360px minmax(0,1fr);align-items:start;min-height:104px}
+.hero-global .region-filter>label{padding-top:12px}
+.hero-global .region-filter-control{width:360px;min-width:360px;max-width:360px;justify-self:start;align-self:start}
+.hero-global .region-filter-trigger{height:44px}
+.hero-global .region-filter-trigger input{height:42px}
+.hero-global .region-filter-current{min-height:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero-global .region-filter-menu{top:52px;max-height:none;overflow:visible}
+.hero-global #regionSummary{min-width:0;line-height:1.55}
+.calendar-map-layout{grid-template-columns:minmax(0,1.8fr) minmax(230px,.7fr);gap:20px}
+.calendar-map-layout .calendar-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.calendar-map-layout>.globe-wrap{min-height:360px;padding:20px 12px;align-self:start;background:linear-gradient(140deg,#eff9f2,#e2f1eb 58%,#faf5e6);box-shadow:0 8px 28px rgba(35,65,46,.055)}
+.calendar-map-layout>.globe-wrap:before{width:280px;height:280px;opacity:.62}
+.calendar-map-layout>.globe-wrap:after{width:360px;height:360px;opacity:.28}
+.calendar-map-layout .globe-label{top:18px;left:18px;opacity:.72;font-size:10px}
+.calendar-map-layout .globe-hint{right:18px;bottom:16px;opacity:.72;font-size:10px}
+.calendar-map-layout .globe-rotor{width:min(86%,290px);max-width:290px}
+.calendar-map-layout .map-dot{width:12px;height:12px;border-width:2px;opacity:.9}
+@media(max-width:980px){.hero-global .region-filter{grid-template-columns:92px minmax(0,1fr)}.hero-global #regionSummary{grid-column:2}.calendar-map-layout{grid-template-columns:1fr}.calendar-map-layout>.globe-wrap{min-height:330px}.calendar-map-layout .globe-rotor{width:min(78%,300px);max-width:300px}}
+@media(max-width:680px){.hero-global .region-filter{grid-template-columns:1fr;min-height:0}.hero-global .region-filter>label{padding-top:0}.hero-global .region-filter-control{width:100%;min-width:0;max-width:none}.hero-global #regionSummary{grid-column:auto}.hero-global .region-filter-menu{top:52px}.calendar-map-layout .calendar-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.calendar-map-layout>.globe-wrap{min-height:300px}.calendar-map-layout .globe-rotor{width:min(82%,270px);max-width:270px}}
+</style>
+<style>
+.hero-global .region-filter{grid-template-columns:92px 360px minmax(0,1fr);grid-template-areas:"label control ." "summary summary summary";row-gap:8px;min-height:0}
+.hero-global .region-filter>label{grid-area:label}
+.hero-global .region-filter-control{grid-area:control}
+.hero-global #regionSummary{grid-area:summary;grid-column:1 / -1;grid-row:2;margin:0;padding-left:106px;line-height:1.5}
+.hero-global .region-filter-menu{display:none;grid-template-columns:repeat(2,minmax(0,1fr));width:360px;max-height:none;overflow:hidden}
+.hero-global .region-filter-menu.open{display:grid}
+.hero-global .region-option{min-height:40px;padding:9px 12px}
+.calendar-map-layout{grid-template-columns:minmax(0,4.4fr) minmax(190px,1fr);gap:24px}
+.calendar-map-layout .calendar-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.calendar-map-layout .month{padding:18px}
+.calendar-map-layout .day{font-size:12px}
+.calendar-map-layout>.globe-wrap{min-height:320px;padding:16px 8px}
+.calendar-map-layout .globe-rotor{width:min(90%,220px);max-width:220px}
+.calendar-map-layout .globe-label,.calendar-map-layout .globe-hint{opacity:.58}
+@media(max-width:980px){.hero-global .region-filter{grid-template-columns:92px minmax(0,1fr);grid-template-areas:"label control" "summary summary"}.hero-global .region-filter-control{width:100%;min-width:0;max-width:none}.hero-global #regionSummary{grid-column:1 / -1;grid-row:2;padding-left:106px}.hero-global .region-filter-menu{width:100%}.calendar-map-layout{grid-template-columns:1fr}.calendar-map-layout>.globe-wrap{min-height:300px}.calendar-map-layout .globe-rotor{width:min(78%,260px);max-width:260px}}
+@media(max-width:680px){.hero-global .region-filter{grid-template-columns:1fr;grid-template-areas:"label" "control" "summary"}.hero-global #regionSummary{grid-column:1 / -1;grid-row:3;padding-left:0}.hero-global .region-filter-menu{width:100%}.calendar-map-layout .calendar-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.calendar-map-layout .month{padding:15px}.calendar-map-layout>.globe-wrap{min-height:280px}.calendar-map-layout .globe-rotor{width:min(82%,250px);max-width:250px}}
+</style>
 </head>
 <body>
 <header class="shell topbar"><a class="brand" href="#top" aria-label="Holiday Atlas 首页"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.7"/><path d="M3.6 12h16.8M12 3.3c2.1 2.3 3.1 5.2 3.1 8.7s-1 6.4-3.1 8.7M12 3.3C9.9 5.6 8.9 8.5 8.9 12s1 6.4 3.1 8.7"/></svg></span><span><small>Holiday Atlas</small><strong>主体假期图谱</strong></span></a><nav class="topnav" aria-label="页面导航"><a href="#rules">使用说明</a><a href="#global-calendar">全球月历</a><a href="#calendar">国家年度日历</a><a href="#detail-table">假期明细</a><span class="year-chip"><span data-year>2027</span> · <span data-country-count>—</span> 个国家/地区</span><span class="updated-chip" data-updated-at>数据更新：—</span></nav></header>
