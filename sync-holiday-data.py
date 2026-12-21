@@ -7,6 +7,7 @@ import zipfile
 from datetime import datetime, timedelta
 from pathlib import Path
 from xml.etree import ElementTree as ET
+from zoneinfo import ZoneInfo
 
 
 YEAR = 2027
@@ -16,6 +17,9 @@ PACKAGE_REL_NS = "http://schemas.openxmlformats.org/package/2006/relationships"
 COUNTRY_IDS = {
     "Argentina": "ar",
     "Australia": "au",
+    "Austria": "at",
+    "Bangladesh": "bd",
+    "Belgium": "be",
     "Bolivia": "bo",
     "Bosnia & Herzegovina": "ba",
     "Brazil": "br",
@@ -35,18 +39,22 @@ COUNTRY_IDS = {
     "Greece": "gr",
     "Hong Kong, China": "cn-hk",
     "Hungary": "hu",
+    "India": "in",
     "Indonesia": "id",
     "Iraq": "iq",
     "Italy": "it",
     "Japan": "jp",
     "Jordan": "jo",
     "Korea": "kr",
+    "Kuwait": "kw",
     "Lithuania": "lt",
+    "Luxembourg": "lu",
     "Malaysia": "my",
     "Mexico": "mx",
     "Moldova": "md",
     "Morocco": "ma",
     "Myanmar": "mm",
+    "Netherlands": "nl",
     "North Macedonia": "mk",
     "Norway": "no",
     "Oman": "om",
@@ -58,21 +66,25 @@ COUNTRY_IDS = {
     "Qatar": "qa",
     "Romania": "ro",
     "Russia": "ru",
+    "Saudi Arabia": "sa",
     "Serbia": "rs",
     "Singapore": "sg",
     "Slovakia": "sk",
     "Spain": "es",
     "Sweden": "se",
+    "Switzerland": "ch",
     "Taiwan, China": "tw",
     "Thailand": "th",
     "Tunisia": "tn",
     "Turkey": "tr",
+    "UK": "uk",
     "Ukraine": "ua",
+    "United Arab Emirates": "ae",
     "Venezuela": "ve",
     "Vietnam": "vn",
 }
 LOCATIONS = {
-    "ar": [-64, -34], "au": [134, -25], "bo": [-64, -17], "ba": [17.8, 44],
+    "ar": [-64, -34], "au": [134, -25], "at": [14, 47.6], "bd": [90.4, 23.7], "be": [4.6, 50.8], "bo": [-64, -17], "ba": [17.8, 44],
     "br": [-52, -10], "bg": [25, 42.7], "kh": [105, 12.5], "cl": [-71, -33],
     "co": [-74, 4], "hr": [16.4, 45.1], "cz": [15.5, 49.8], "dk": [10, 56],
     "do": [-70.2, 18.7], "ec": [-78.2, -1.4], "fi": [26, 64], "fr": [2, 46],
@@ -81,11 +93,12 @@ LOCATIONS = {
     "it": [12, 42.5], "jp": [138, 36], "jo": [36, 31], "kr": [127.8, 36],
     "lt": [24, 55.2], "my": [102, 4], "mx": [-102, 23], "md": [28.4, 47],
     "ma": [-6, 32], "mm": [96, 21], "mk": [21.7, 41.6], "no": [8, 61],
-    "iq": [44, 33], "om": [57, 21], "pk": [69, 30], "pe": [-75, -10], "ph": [122, 12],
+    "iq": [44, 33], "in": [78, 22], "om": [57, 21], "pk": [69, 30], "pe": [-75, -10], "ph": [122, 12],
     "pl": [19, 52], "pt": [-8, 39.5], "qa": [51.2, 25.3], "ro": [25, 46],
-    "ru": [90, 60], "rs": [21, 44], "sg": [103.8, 1.3], "sk": [19.5, 48.7],
-    "es": [-4, 40], "se": [18, 60], "tw": [121, 23.7], "th": [101, 15],
-    "tn": [9, 34], "tr": [35, 39], "ua": [32, 49], "ve": [-66, 7], "vn": [108, 16],
+    "ru": [90, 60], "rs": [21, 44], "sa": [45, 24], "sg": [103.8, 1.3], "sk": [19.5, 48.7],
+    "es": [-4, 40], "se": [18, 60], "ch": [8.2, 46.8], "tw": [121, 23.7], "th": [101, 15],
+    "tn": [9, 34], "tr": [35, 39], "uk": [-2, 54], "ua": [32, 49], "ae": [54, 24], "ve": [-66, 7], "vn": [108, 16],
+    "kw": [47.5, 29.3], "lu": [6.1, 49.8], "nl": [5.3, 52.1],
 }
 
 
@@ -315,13 +328,15 @@ def build_database(workbook_path):
         })
     countries.sort(key=lambda item: (item["region"], item["zh"], item["en"]))
     source_hash = hashlib.sha256(Path(workbook_path).read_bytes()).hexdigest().upper()
+    refresh_time = datetime.now(ZoneInfo("Asia/Shanghai"))
     return {
         "metadata": {
             "year": YEAR,
             "source_file": Path(workbook_path).name,
             "source_sha256": source_hash,
-            "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
-            "updated_date": datetime.now().astimezone().date().isoformat(),
+            "generated_at": refresh_time.isoformat(timespec="seconds"),
+            "updated_date": refresh_time.date().isoformat(),
+            "refreshed_at": refresh_time.isoformat(timespec="seconds"),
             "country_count": len(countries),
             "record_count": len(parsed),
             "excluded": excluded,

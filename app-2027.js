@@ -147,8 +147,9 @@ function recordScopeLabels(item) {
 function scopeMarker(items) {
   const markers = [...new Set(items.flatMap(recordScopeLabels))];
   if (!markers.length) return "";
-  const hasRegionalDifference = items.some((item) => item.geo);
-  return `<span class="scope-mark" title="${esc(markers.join("；"))}">${hasRegionalDifference ? "区域" : "范围"}</span>`;
+  const regions = [...new Set(items.map((item) => item.geo).filter(Boolean))];
+  const label = regions.length ? regions.join(" / ") : "范围";
+  return `<span class="scope-mark" title="${esc(markers.join("；"))}">${esc(label)}</span>`;
 }
 
 function updateStaticCounts() {
@@ -161,9 +162,14 @@ function updateStaticCounts() {
   document.querySelectorAll("[data-year]").forEach((element) => {
     element.textContent = YEAR;
   });
-  const updated = String(DB.metadata.updated_date || DB.metadata.generated_at || "").slice(0, 10);
-  const match = updated.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  const label = match ? `数据更新：${match[1]}年${match[2]}月${match[3]}日` : "数据更新：—";
+  const refreshed = String(DB.metadata.refreshed_at || DB.metadata.generated_at || DB.metadata.updated_date || "");
+  const match = refreshed.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+  const dateOnly = refreshed.slice(0, 10).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const label = match
+    ? `数据刷新：${match[1]}年${match[2]}月${match[3]}日 ${match[4]}:${match[5]}`
+    : dateOnly
+      ? `数据刷新：${dateOnly[1]}年${dateOnly[2]}月${dateOnly[3]}日`
+      : "数据刷新：—";
   document.querySelectorAll("[data-updated-at]").forEach((element) => {
     element.textContent = label;
   });
@@ -201,7 +207,7 @@ function renderProfileCalendar(profile) {
       const date = isoDate(YEAR, month, index + 1);
       const items = map.get(date) || [];
        const classes = ["day", items.length ? "is-holiday" : "", items.some((item) => item.approx || item.optional) ? "is-approx" : "", selectedCountryDate === date ? "is-selected" : ""].filter(Boolean).join(" ");
-       const title = items.length ? items.map((item) => `${item.name}${recordScopeLabels(item).length ? `（${recordScopeLabels(item).join("；")}）` : ""}`).join(" / ") : `${monthName}${index + 1}日`;
+       const title = items.length ? `${date} · ${items.map((item) => `${item.name}${recordScopeLabels(item).length ? `（${recordScopeLabels(item).join("；")}）` : ""}`).join(" / ")}` : `${date} · ${monthName}${index + 1}日`;
        return `<button class="${classes}" data-date="${date}" title="${esc(title)}" aria-label="${esc(title)}">${index + 1}${items.length ? '<i class="dot"></i>' : ""}${scopeMarker(items)}</button>`;
     }).join("");
     return `<article class="month"><div class="month-head"><strong>${monthName}</strong><span>${YEAR}</span></div><div class="weekdays">${WEEKDAYS.map((day) => `<span class="weekday">${day}</span>`).join("")}</div><div class="month-days">${blanks}${days}</div></article>`;
@@ -319,14 +325,15 @@ function renderRegionOptions(query = "", open = true) {
   menu.querySelectorAll("[data-region]").forEach((button) => {
     button.addEventListener("click", () => {
       applyRegion(button.dataset.region);
-      $("#regionFilterSearch").value = "";
       menu.classList.remove("open");
     });
   });
 }
 
 function renderRegionFilter() {
-  $("#regionFilterValue").textContent = selectedRegion === "全球" ? "全球（全部国家/地区）" : selectedRegion;
+  const displayRegion = selectedRegion === "全球" ? "全球（全部国家/地区）" : selectedRegion;
+  $("#regionFilterValue").textContent = displayRegion;
+  $("#regionFilterSearch").value = displayRegion;
   const selected = regionCountryList(selectedRegion);
   $("#regionSummary").textContent = `包含 ${selected.length} 个国家/地区：${selected.map((country) => country.zh).join("、")}`;
   renderRegionOptions("", false);
@@ -452,7 +459,7 @@ function bindControls() {
     }
   });
   $("#regionFilterSearch").addEventListener("focus", () => renderRegionOptions("", true));
-  $("#regionFilterSearch").addEventListener("click", () => renderRegionOptions($("#regionFilterSearch").value, true));
+  $("#regionFilterSearch").addEventListener("click", () => renderRegionOptions("", true));
   $("#regionFilterSearch").addEventListener("input", (event) => renderRegionOptions(event.target.value, true));
   $("#regionFilterSearch").addEventListener("keydown", (event) => {
     if (event.key === "Escape") $("#regionFilterMenu").classList.remove("open");
