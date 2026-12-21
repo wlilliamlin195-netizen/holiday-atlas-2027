@@ -1,0 +1,1056 @@
+"1. 填写说明：如有连续几天的节日假期，请将该节日的具体日期拆分by天标注。如：A国的圣诞假期为12/25-12/26，则需要将12/25和12/26标注为圣诞节。
+2. 目标截止日期：2027/11/14
+1.Instruction: If there is a holiday which continues more than 1 days, please mark the specific dates of the holiday on a daily basis. For example: if the Christmas holiday in Country A is from December 25 to December 26, then December 25 and December 26 shall both be marked as Christmas Day.
+2. Target Deadline：2027/11/14",,,,,,,,,,
+Name,Country,国家,Date,Holiday Name,Remark,地区,是否为法定假期,适用范围,适用范围说明,SF System Maintainance Status
+Example,Mexico,墨西哥,45294,New Year,2 hours early departure，the working hour on this day is 6 hours.,,是,全部员工适用,说明具体使用的人员条件,
+Example,Mexico,墨西哥,45295,New Year,It should be a working day.,,否,部分员工适用,仅xx地区/xx宗教适用,
+,"Hong Kong, China",中国香港,46388,New Year's Day,,东亚,是,全部员工适用,,已导入
+,"Hong Kong, China",中国香港,46424,Lunar New Year's Day,,东亚,是,全部员工适用,,已导入
+,"Hong Kong, China",中国香港,46426,The Third Day of Lunar New Year,,东亚,是,全部员工适用,,已导入
+,"Hong Kong, China",中国香港,46427,The Fourth Day of Lunar New Year,,东亚,是,全部员工适用,,已导入
+,"Hong Kong, China",中国香港,46472,Good Friday,,东亚,否,全部员工适用,,已导入
+,"Hong Kong, China",中国香港,46473,The Day Following Good Friday,,东亚,否,全部员工适用,,已导入
+,"Hong Kong, China",中国香港,46475,Easter Monday,,东亚,是,全部员工适用,,已导入
+,"Hong Kong, China",中国香港,46482,Ching Ming Festival,,东亚,是,全部员工适用,,已导入
+,"Hong Kong, China",中国香港,46508,Labour Day,,东亚,是,全部员工适用,,已导入
+,"Hong Kong, China",中国香港,46520,The Birthday of the Buddha,,东亚,是,全部员工适用,,已导入
+,"Hong Kong, China",中国香港,46547,Tuen Ng Festival,,东亚,是,全部员工适用,,已导入
+,"Hong Kong, China",中国香港,46569,Hong Kong SAR Establishment Day,,东亚,是,全部员工适用,,已导入
+,"Hong Kong, China",中国香港,46646,The Day Following the Chinese Mid-Autumn Festival,,东亚,是,全部员工适用,,已导入
+,"Hong Kong, China",中国香港,46661,National Day,,东亚,是,全部员工适用,,已导入
+,"Hong Kong, China",中国香港,46668,Chung Yeung Festival,,东亚,是,全部员工适用,,已导入
+,"Hong Kong, China",中国香港,46746,Christmas Day,,东亚,是,全部员工适用,,已导入
+,"Hong Kong, China",中国香港,46748,The First Weekday After Christmas Day,,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46388,Founding Day of the Republic of China,,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46422,Little New Year's Eve,,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46423,Lunar New Year's Eve,,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46424,Lunar New Year Holiday,,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46425,Lunar New Year Holiday,,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46426,Lunar New Year Holiday ,,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46427,Lunar New Year Holiday (Substitute Holiday),,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46428,Lunar New Year Holiday (Substitute Holiday),,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46446,Peace Memorial Day,,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46447,Peace Memorial Day (Substitute Holiday),,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46481,Children's Day,,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46483,Children's Day (Substitute Holiday),,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46482,Tomb Sweeping Day,,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46508,Labour Day,,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46507,Labour Day (Substitute Holiday),,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46547,Dragon Boat Festival,,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46645,Mid-Autumn Festival,,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46658,Teachers' Day,,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46670,Taiwan Retrocession Day of China's Taiwan Province,,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46671,Taiwan Retrocession Day of China's Taiwan Province  (Substitute Holiday),,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46685,Taiwan Retrocession Day,,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46746,Constitution Day,,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46745,Constitution Day (Substitute Holiday),,东亚,是,全部员工适用,,已导入
+,"Taiwan, China",中国台湾,46752,New Year's Day,,东亚,是,全部员工适用,,已导入
+,Japan,日本,46388,New Year's Day,,东亚,是,全部员工适用,,已导入
+,Japan,日本,46398,Coming of Age Day,,东亚,是,全部员工适用,,已导入
+,Japan,日本,46429,National Foundation Day,,东亚,是,全部员工适用,,已导入
+,Japan,日本,46441,The Emperor's Birthday,,东亚,是,全部员工适用,,已导入
+,Japan,日本,46467,Vernal Equinox Day,,东亚,是,全部员工适用,,已导入
+,Japan,日本,46468,Substitute Holiday,,东亚,是,全部员工适用,,已导入
+,Japan,日本,46506,Showa Day,,东亚,是,全部员工适用,,已导入
+,Japan,日本,46510,Constitution Memorial Day,,东亚,是,全部员工适用,,已导入
+,Japan,日本,46511,Greenery Day,,东亚,是,全部员工适用,,已导入
+,Japan,日本,46512,Children's Day,,东亚,是,全部员工适用,,已导入
+,Japan,日本,46587,Marine Day,,东亚,是,全部员工适用,,已导入
+,Japan,日本,46610,Mountain Day,,东亚,是,全部员工适用,,已导入
+,Japan,日本,46650,Respect for the Aged Day,,东亚,是,全部员工适用,,已导入
+,Japan,日本,46653,Autumnal Equinox Day,,东亚,是,全部员工适用,,已导入
+,Japan,日本,46671,Sports Day,,东亚,是,全部员工适用,,已导入
+,Japan,日本,46694,Culture Day,,东亚,是,全部员工适用,,已导入
+,Japan,日本,46714,Labour Thanksgiving Day,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46388,Korea-New Year's Day ,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46424,Lunar New Year's Day,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46425,Lunar New Year's Day ,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46426,Lunar New Year's Day,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46427,Substitute public holiday （Lunar New Year's Day）,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46447,Independence Movement Day,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46508,Labor Day ,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46510,Substitute public holiday （Labor Day ）,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46512,Children's Day,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46520,Buddha's Birthday,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46544,Memorial Day ,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46585,Constitution Day,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46587,Substitute public holiday （Constitution Day ）,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46614,Liberation Day ,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46615,Substitute public holiday （Liberation Day,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46644,Chuseok (Korean Thanksgiving) ,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46645,Chuseok (Korean Thanksgiving),,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46646,Chuseok (Korean Thanksgiving) ,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46663,National Foundation Day ,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46664,Substitute public holiday(National Foundation Day),,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46669,Korean Alphabet Day,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46671,Substitute public holiday(Korean Alphabet Day) ,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46746,Christmas ,,东亚,是,全部员工适用,,已导入
+,Korea,韩国,46748,Substitute public holiday(Christmas ）,,东亚,是,全部员工适用,,已导入
+,Australia,澳大利亚,46388,New Year's Day,,东亚,是,全部员工适用,,已导入
+,Australia,澳大利亚,46413,Australia Day,,东亚,是,全部员工适用,,已导入
+,Australia,澳大利亚,46472,Good Friday,,东亚,是,全部员工适用,,已导入
+,Australia,澳大利亚,46473,Easter Saturday,,东亚,是,全部员工适用,,已导入
+,Australia,澳大利亚,46474,Easter Sunday,,东亚,是,全部员工适用,,已导入
+,Australia,澳大利亚,46475,Easter Monday,,东亚,是,全部员工适用,,已导入
+,Australia,澳大利亚,46502,Anzac Day,,东亚,是,全部员工适用,,已导入
+,Australia,澳大利亚,46503,Anzac Day (Substitute Holiday),,东亚,是,全部员工适用,,已导入
+,Australia,澳大利亚,46552,King's Birthday,,东亚,是,全部员工适用,,已导入
+,Australia,澳大利亚,46664,Labour Day,,东亚,是,全部员工适用,,已导入
+,Australia,澳大利亚,46746,Christmas Day,,东亚,是,全部员工适用,,已导入
+,Australia,澳大利亚,46747,Boxing Day,,东亚,是,全部员工适用,,已导入
+,Australia,澳大利亚,46748,Christmas Day (Substitute Holiday),,东亚,是,全部员工适用,,已导入
+,Australia,澳大利亚,46749,Boxing Day (Substitute Holiday),,东亚,是,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46388,New Year's Day,,印尼,是,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46392,Isra and Mi'raj 1448 AH,,印尼,是,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46424,Chinese New Year,,印尼,是,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46454,Nyepi Day (Day of Silence),,印尼,是,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46455,Eid al-Fitr (Collective Leave),,印尼,否,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46456,Eid al-Fitr,,印尼,是,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46457,Eid al-Fitr,,印尼,是,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46458,Eid al-Fitr (Collective Leave),,印尼,否,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46461,Eid al-Fitr (Collective Leave),,印尼,否,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46472,Good Friday,,印尼,是,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46474,Easter,,印尼,是,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46508,Labour Day,,印尼,是,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46513,Ascension of Jesus Christ,,印尼,是,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46524,Eid al-Adha,,印尼,是,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46527,Vesak Day,,印尼,是,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46539,Pancasila Day,,印尼,是,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46544,Islamic New Year,,印尼,是,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46614,Prophet Muhammad's Birthday,,印尼,是,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46616,Independence Day,,印尼,是,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46746,Christmas Day,,印尼,是,全部员工适用,,已导入
+,Indonesia,印度尼西亚,46747,Isra and Mi'raj 1449 AH,,印尼,是,全部员工适用,,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 全国,46388,New Year's Day,,东南亚,是,全部员工适用,,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 吉隆坡,46409,Thaipusam,,东南亚,是,部分员工适用,吉隆坡办公室员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 吉隆坡,46419,Federal Territory Day,,东南亚,是,部分员工适用,吉隆坡办公室+新零售员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 全国,46424,Chinese New Year Day 1,,东南亚,是,全部员工适用,,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 全国,46425,Chinese New Year Day 2,,东南亚,是,全部员工适用,,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 吉隆坡,46426,Replacement Chinese New Year Day 2,,东南亚,是,部分员工适用,吉隆坡办公室员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 吉隆坡,46442,Nuzul Al-Quran,,东南亚,是,部分员工适用,吉隆坡办公室员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 全国,46456,Hari Raya Aidilfitri Day 1,,东南亚,是,全部员工适用,,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 全国,46457,Hari Raya Aidilfitri Day 2,,东南亚,是,全部员工适用,,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 全国,46508,Labour Day,,东南亚,是,全部员工适用,,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 全国,46524,Hari Raya Haji,,东南亚,是,全部员工适用,,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 全国,46527,Wesak Day,,东南亚,是,全部员工适用,,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 全国,46544,Awal Muharram,,东南亚,是,全部员工适用,,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 全国,46545,Agong's Birthday,,东南亚,是,全部员工适用,,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 吉隆坡,46546,Replacement Awal Muharram,,东南亚,是,部分员工适用,吉隆坡办公室员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 吉隆坡,46614,Prophet Muhammad's Birthday Holiday,,东南亚,是,部分员工适用,吉隆坡办公室员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 吉隆坡,46615,Replacement Prophet Muhammad's Birthday Holiday,,东南亚,是,部分员工适用,吉隆坡办公室员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 全国,46630,Merdeka Day,,东南亚,是,全部员工适用,,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 全国,46646,Malaysia Day,,东南亚,是,全部员工适用,,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 全国,46688,Deepavali,,东南亚,是,全部员工适用,,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 全国,46746,Christmas Day,,东南亚,是,全部员工适用,,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 森美兰,46401,YDPB Negeri Sembilan's Birthday,,东南亚,是,部分员工适用,森美兰新零售员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 柔佛,46469,Sultan of Johor's Birthday,,东南亚,是,部分员工适用,柔佛新零售员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 沙巴,46476,Sabah Governor's Birthday,,东南亚,是,部分员工适用,沙巴新零售员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 登嘉楼,46503,Sultan of Terrengganu's Birthday,,东南亚,是,部分员工适用,登嘉楼新零售员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 玻璃市,46524,Raja Perlis' Birthday,,东南亚,是,部分员工适用,玻璃市新零售员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 吉打,46558,Sultan of Kedah's Birthday,,东南亚,是,部分员工适用,吉打新零售员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 槟城,46578,Penang Governor's Birthday,,东南亚,是,部分员工适用,槟城新零售员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 彭亨,46598,Sultan of Pahang's Birthday,,东南亚,是,部分员工适用,彭亨新零售员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 马六甲,46623,Melaka Governor's Birthday,,东南亚,是,部分员工适用,马六甲新零售员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 吉兰丹,46659,Sultan of Kelantan's Birthday,,东南亚,是,部分员工适用,吉兰丹新零售员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 吉兰丹,46660,Sultan of Kelantan's Birthday,,东南亚,是,部分员工适用,吉兰丹新零售员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 砂拉越,46669,Sarawak Governor's Birthday,,东南亚,是,部分员工适用,砂拉越新零售员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 霹雳,46696,Sultan of Perak's Birthday,,东南亚,是,部分员工适用,霹雳新零售员工适用,已导入
+Malaysia Holiday Calendar 2027,Malaysia,马来西亚 - 雪兰莪,46732,Sultan of Selangor's Birthday,,东南亚,是,部分员工适用,雪兰莪新零售员工适用,已导入
+Singapore Holiday Calendar 2027,Singapore,新加坡,46388,New Year’s Day,Regular Holiday,东南亚,是,全部员工适用,,已导入
+Singapore Holiday Calendar 2028,Singapore,新加坡,46424,Chinese New Year - Day 1,Non-working Day,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Singapore Holiday Calendar 2029,Singapore,新加坡,46425,Chinese New Year - Day 2,Rest Day,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Singapore Holiday Calendar 2030,Singapore,新加坡,46426,Substitute Chinese New Year - Day 2,Paid Public Holiday,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Singapore Holiday Calendar 2031,Singapore,新加坡,46456,Hari Raya Puasa,Regular Holiday,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Singapore Holiday Calendar 2032,Singapore,新加坡,46472,Good Friday,Regular Holiday,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Singapore Holiday Calendar 2033,Singapore,新加坡,46508,Labour Day,Non-working Day,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Singapore Holiday Calendar 2034,Singapore,新加坡,46524,Hari Raya Haji,Regular Holiday,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Singapore Holiday Calendar 2035,Singapore,新加坡,46527,Vesak Day,Regular Holiday,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Singapore Holiday Calendar 2036,Singapore,新加坡,46608,National Day,Regular Holiday,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Singapore Holiday Calendar 2037,Singapore,新加坡,46688,Deepavali,Regular Holiday,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Singapore Holiday Calendar 2038,Singapore,新加坡,46746,Christmas Day,Non-working Day,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Philippines Holiday Calendar 2027,Philippines,菲律宾,46388,New Year's Day,Regular Holidays,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Philippines Holiday Calendar 2027,Philippines,菲律宾,46471,Maundy Thursday,Regular Holidays,东南亚,是,全部员工适用,,已导入
+Philippines Holiday Calendar 2027,Philippines,菲律宾,46472,Good Friday,Regular Holidays,东南亚,是,全部员工适用,,已导入
+Philippines Holiday Calendar 2027,Philippines,菲律宾,46486,Araw ng Kagitingan,Regular Holidays,东南亚,是,全部员工适用,,已导入
+Philippines Holiday Calendar 2027,Philippines,菲律宾,46508,Labor Day,Regular Holidays,东南亚,是,全部员工适用,,已导入
+Philippines Holiday Calendar 2027,Philippines,菲律宾,46550,Independence Day,Regular Holidays,东南亚,是,全部员工适用,,已导入
+Philippines Holiday Calendar 2027,Philippines,菲律宾,46629,National Heroes Day,Regular Holidays,东南亚,是,全部员工适用,,已导入
+Philippines Holiday Calendar 2027,Philippines,菲律宾,46721,Bonifacio Day,Regular Holidays,东南亚,是,全部员工适用,,已导入
+Philippines Holiday Calendar 2027,Philippines,菲律宾,46746,Christmas Day,Regular Holidays,东南亚,是,全部员工适用,,已导入
+Philippines Holiday Calendar 2027,Philippines,菲律宾,46751,Rizal Day,Regular Holidays,东南亚,是,全部员工适用,,已导入
+Philippines Holiday Calendar 2027,Philippines,菲律宾,46620,Ninoy Aquino Day,Special (Non-Working) Days,东南亚,是,全部员工适用,,已导入
+Philippines Holiday Calendar 2027,Philippines,菲律宾,46692,All Saints' Day,Special (Non-Working) Days,东南亚,是,全部员工适用,,已导入
+Philippines Holiday Calendar 2027,Philippines,菲律宾,46729,Feast of the Immaculate Conception of Mary,Special (Non-Working) Days,东南亚,是,全部员工适用,,已导入
+Philippines Holiday Calendar 2027,Philippines,菲律宾,46752,Last Day of the Year,Special (Non-Working) Days,东南亚,是,全部员工适用,,已导入
+Philippines Holiday Calendar 2027,Philippines,菲律宾,46424,Chinese New Year,Additional Special (Non-Working) Days,东南亚,是,全部员工适用,,已导入
+Philippines Holiday Calendar 2027,Philippines,菲律宾,46473,Black Saturday,Additional Special (Non-Working) Days,东南亚,是,全部员工适用,,已导入
+Philippines Holiday Calendar 2027,Philippines,菲律宾,46693,All Souls' Day,Additional Special (Non-Working) Days,东南亚,是,全部员工适用,,已导入
+Philippines Holiday Calendar 2027,Philippines,菲律宾,46745,Christmas Eve,Additional Special (Non-Working) Days,东南亚,是,全部员工适用,,已导入
+Philippines Holiday Calendar 2027,Philippines,菲律宾,未确认日期,Eidul Fitr,Regular Holidays,东南亚,是,全部员工适用,,暂不导入
+Philippines Holiday Calendar 2027,Philippines,菲律宾,未确认日期,Eidul Adha,Regular Holidays,东南亚,是,全部员工适用,,暂不导入
+Vietnam Holiday Calendar 2027,Vietnam,越南,46388,New Year's Day,,东南亚,是,全部员工适用,,已导入
+Vietnam Holiday Calendar 2027,Vietnam,越南,46422,Lunar New Year,,东南亚,是,全部员工适用,,已导入
+Vietnam Holiday Calendar 2027,Vietnam,越南,46423,Lunar New Year,,东南亚,是,全部员工适用,,已导入
+Vietnam Holiday Calendar 2027,Vietnam,越南,46426,Lunar New Year,,东南亚,是,全部员工适用,,已导入
+Vietnam Holiday Calendar 2027,Vietnam,越南,46427,Lunar New Year,,东南亚,是,全部员工适用,,已导入
+Vietnam Holiday Calendar 2027,Vietnam,越南,46428,Lunar New Year,,东南亚,是,全部员工适用,,已导入
+Vietnam Holiday Calendar 2027,Vietnam,越南,46493,Hung Kings' Anniversary,,东南亚,是,全部员工适用,,已导入
+Vietnam Holiday Calendar 2027,Vietnam,越南,46507,Reunification Day,,东南亚,是,全部员工适用,,已导入
+Vietnam Holiday Calendar 2027,Vietnam,越南,46508,International Labor Day,,东南亚,是,全部员工适用,,已导入
+Vietnam Holiday Calendar 2027,Vietnam,越南,46510,International Labor Day,,东南亚,是,全部员工适用,,已导入
+Vietnam Holiday Calendar 2027,Vietnam,越南,46595,War Invalids and Martyrs' Day,,东南亚,是,全部员工适用,,已导入
+Vietnam Holiday Calendar 2027,Vietnam,越南,46632,Vietnam National Day,,东南亚,是,全部员工适用,,已导入
+Vietnam Holiday Calendar 2027,Vietnam,越南,46633,Vietnam National Day (add.),,东南亚,是,全部员工适用,,已导入
+Vietnam Holiday Calendar 2027,Vietnam,越南,46715,Vietnam Culture's Day,,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46388,International New Year’s Day  ,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46394,Victory Day over Genocide  ,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46454,International Women's Day ,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46491,Khmer New Year Days ,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46492,Khmer New Year Days ,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46493,Khmer New Year Days ,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46508,International Labor Day,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46521,King Norodom Sihamoni's Birthday ,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46527,Visak Bochea Day,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46531,Royal Plowing Ceremony ,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46556,Queen Norodom Monineath Sihanouk's Birthday ,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46654,Constitutional Day ,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46659,Pchum Ben Festival  ,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46660,Pchum Ben Festival  ,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46661,Pchum Ben Festival  ,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46675,Respect the spirit of the late King Father ,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46689,Coronation Day of King Norodom Sihamoni ,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46700,National Independence Day ,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46703,Water Festival  ,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46704,Water Festival  ,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46705,Water Festival  ,,东南亚,是,全部员工适用,,已导入
+Cambodia Holiday Calendar 2027,Cambodia,柬埔寨,46750,Peace Day in Cambodia ,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46388,International New Year' Day,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46391,Independence Day,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46395,Kayin New Year Day,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46424,Chinese New Year,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46430,Union Day,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46447,Peasants' Holidays,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46448,Peasants' Holidays,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46468,Full Moon Day of Tabaung,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46473,Armed Forces' Day,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46487,Maha Thingyan (Water Festival),,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46488,Maha Thingyan (Water Festival),,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46489,Maha Thingyan (Water Festival),,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46490,Maha Thingyan (Water Festival),,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46491,Maha Thingyan (Water Festival),,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46492,Maha Thingyan (Water Festival),,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46493,Maha Thingyan (Water Festival),,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46494,Maha Thingyan (Water Festival),,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46495,Maha Thingyan (Water Festival),,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46508,Labor Day / May Day,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46527,Full Moon Day of Kasong Holidays,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46528,Full Moon Day of Kasong Holidays,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46586,Full Moon Day of Waso,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46587,Martyrs' Day,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46674,Full Moon Day of Thadingyut Holiday (End of Buddhist Lent),,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46675,Full Moon Day of Thadingyut Holiday (End of Buddhist Lent),,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46676,Full Moon Day of Thadingyut Holiday (End of Buddhist Lent),,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46704,Full Moon Day of Tazaungmone,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46713,National Day,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46714,National Day,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46746,Christmas Day,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46748,Karen New Year Holidays,,东南亚,是,全部员工适用,,已导入
+Myanmar Holiday Calendar 2027,Myanmar,缅甸,46749,Karen New Year Holidays,,东南亚,是,全部员工适用,,已导入
+UK Holiday Calendar,UK,英国,46388,New Year's Day,,西欧,是,全部员工适用,,暂不导入
+UK Holiday Calendar,UK,英国,46472,Good Friday,,西欧,是,全部员工适用,,
+UK Holiday Calendar,UK,英国,46475,Easter Monday,,西欧,是,全部员工适用,,
+UK Holiday Calendar,UK,英国,46510,Early May Bank Holiday,,西欧,是,全部员工适用,,暂不导入
+UK Holiday Calendar,UK,英国,46538,Spring Bank Holiday,,西欧,是,全部员工适用,,
+UK Holiday Calendar,UK,英国,46629,Summer Bank Holiday,,西欧,是,全部员工适用,,
+UK Holiday Calendar,UK,英国,46748,Christmas Day (Substitute Day),,西欧,是,全部员工适用,,
+UK Holiday Calendar,UK,英国,46749,Boxing Day (Substitute Day),,西欧,是,全部员工适用,,
+Netherlands Holiday Calendar,Netherlands,荷兰,46388,Nieuwjaarsdag / New Year's Day,,西欧,是,全部员工适用,,暂不导入
+Netherlands Holiday Calendar,Netherlands,荷兰,46472,Goede Vrijdag / Good Friday,,西欧,是,全部员工适用,,
+Netherlands Holiday Calendar,Netherlands,荷兰,46474,Eerste Paasdag / Easter Sunday,,西欧,是,全部员工适用,,
+Netherlands Holiday Calendar,Netherlands,荷兰,46475,Tweede Paasdag / Easter Monday,,西欧,是,全部员工适用,,
+Netherlands Holiday Calendar,Netherlands,荷兰,46504,Koningsdag / King's Day  ,,西欧,是,全部员工适用,,
+Netherlands Holiday Calendar,Netherlands,荷兰,46512,Bevrijdingsdag / Liberation Day,,西欧,是,全部员工适用,,
+Netherlands Holiday Calendar,Netherlands,荷兰,46513,Hemelvaartsdag / Ascension Day,,西欧,是,全部员工适用,,
+Netherlands Holiday Calendar,Netherlands,荷兰,46523,Eerste Pinksterdag / Whit Sunday,,西欧,是,全部员工适用,,
+Netherlands Holiday Calendar,Netherlands,荷兰,46524,Tweede Pinksterdag / Whit Monday,,西欧,是,全部员工适用,,
+Netherlands Holiday Calendar,Netherlands,荷兰,46746,Eerste Kerstdag / Christmas Day,,西欧,是,全部员工适用,,
+Netherlands Holiday Calendar,Netherlands,荷兰,46747,Tweede Kerstdag / Boxing Day,,西欧,是,全部员工适用,,
+Belgium Holiday Calendar,Belgium,比利时,46388,New Year's Day,,西欧,是,全部员工适用,,暂不导入
+Belgium Holiday Calendar,Belgium,比利时,46475,Easter Monday,,西欧,是,全部员工适用,,
+Belgium Holiday Calendar,Belgium,比利时,46508,Labour Day,,西欧,是,全部员工适用,,
+Belgium Holiday Calendar,Belgium,比利时,46513,Ascension Day,,西欧,是,全部员工适用,,
+Belgium Holiday Calendar,Belgium,比利时,46524,Whit Monday,,西欧,是,全部员工适用,,
+Belgium Holiday Calendar,Belgium,比利时,46589,Belgian National Day,,西欧,是,全部员工适用,,
+Belgium Holiday Calendar,Belgium,比利时,46614,Assumption Day,,西欧,是,全部员工适用,,
+Belgium Holiday Calendar,Belgium,比利时,46692,All Saints' Day,,西欧,是,全部员工适用,,
+Belgium Holiday Calendar,Belgium,比利时,46702,Armistice Day,,西欧,是,全部员工适用,,
+Belgium Holiday Calendar,Belgium,比利时,46746,Christmas Day,,西欧,是,全部员工适用,,
+Luxembourg Holiday Calendar,Luxembourg,卢森堡,46388,Nouvel An / New Year's Day,,西欧,是,全部员工适用,,暂不导入
+Luxembourg Holiday Calendar,Luxembourg,卢森堡,46475,Lundi de Pâques / Easter Monday,,西欧,是,全部员工适用,,
+Luxembourg Holiday Calendar,Luxembourg,卢森堡,46508,Fête du Travail / Labour Day,,西欧,是,全部员工适用,,
+Luxembourg Holiday Calendar,Luxembourg,卢森堡,46513,Ascension / Ascension Day,,西欧,是,全部员工适用,,
+Luxembourg Holiday Calendar,Luxembourg,卢森堡,46516,Journée de l'Europe / Europe Day,,西欧,是,全部员工适用,,
+Luxembourg Holiday Calendar,Luxembourg,卢森堡,46524,Lundi de Pentecôte / Whit Monday,,西欧,是,全部员工适用,,
+Luxembourg Holiday Calendar,Luxembourg,卢森堡,46561,Fête nationale / National Day,,西欧,是,全部员工适用,,
+Luxembourg Holiday Calendar,Luxembourg,卢森堡,46614,Assomption / Assumption Day,,西欧,是,全部员工适用,,
+Luxembourg Holiday Calendar,Luxembourg,卢森堡,46692,Toussaint / All Saints' Day,,西欧,是,全部员工适用,,
+Luxembourg Holiday Calendar,Luxembourg,卢森堡,46746,Noël / Christmas Day,,西欧,是,全部员工适用,,
+Luxembourg Holiday Calendar,Luxembourg,卢森堡,46747,Saint-Étienne / St Stephen's Day,,西欧,是,全部员工适用,,
+Germany Holiday Calendar,Germany - Munich,德国-全国,46388,Neujahr / New Year's Day,,西欧,是,全部员工适用,,已导入
+Germany Holiday Calendar,Germany - Munich,德国-慕尼黑,46393,Heilige Drei Könige / Epiphany,,西欧,是,部分员工适用,慕尼黑地区员工适用,已导入
+Germany Holiday Calendar,Germany - Munich,德国-全国,46472,Karfreitag / Good Friday,,西欧,是,全部员工适用,,已导入
+Germany Holiday Calendar,Germany - Munich,德国-全国,46475,Ostermontag / Easter Monday,,西欧,是,全部员工适用,,已导入
+Germany Holiday Calendar,Germany - Munich,德国-全国,46508,Tag der Arbeit / Labour Day,,西欧,是,全部员工适用,,已导入
+Germany Holiday Calendar,Germany - Munich,德国-全国,46513,Christi Himmelfahrt / Ascension Day,,西欧,是,全部员工适用,,已导入
+Germany Holiday Calendar,Germany - Munich,德国-慕尼黑,46523,Pfingstsonntag / Whit Sunday (Pentecost),,西欧,是,部分员工适用,慕尼黑地区员工适用,已导入
+Germany Holiday Calendar,Germany - Munich,德国-全国,46524,Pfingstmontag / Whit Monday,,西欧,是,全部员工适用,,已导入
+Germany Holiday Calendar,Germany - Munich,德国-全国,46534,Fronleichnam / Corpus Christi,,西欧,是,全部员工适用,,已导入
+Germany Holiday Calendar,Germany - Munich,德国-慕尼黑,46614,Mariä Himmelfahrt / Assumption of Mary,(仅部分天主教区法定，慕尼黑市区普遍放假),西欧,是,部分员工适用,慕尼黑地区员工适用,已导入
+Germany Holiday Calendar,Germany - Munich,德国-全国,46663,Tag der Deutschen Einheit / German Unity Day,,西欧,是,全部员工适用,,已导入
+Germany Holiday Calendar,Germany - Munich,德国-全国,46692,Allerheiligen / All Saints' Day,,西欧,是,全部员工适用,,已导入
+Germany Holiday Calendar,Germany - Munich,德国-全国,46745,no working day afternoon,请在12月24日下午配置0.5天假期，24日下午德国小米不上班,西欧,否,全部员工适用,,已导入
+Germany Holiday Calendar,Germany - Munich,德国-全国,46746,1. Weihnachtsfeiertag / Christmas Day,,西欧,是,全部员工适用,,已导入
+Germany Holiday Calendar,Germany - Munich,德国-全国,46747,2. Weihnachtsfeiertag / Boxing Day (Second Day of Christmas),,西欧,是,全部员工适用,,已导入
+Germany Holiday Calendar,Germany - Munich,德国-全国,46752,no working day afternoon,请在12月31日下午配置0.5天假期，31日下午德国小米不上班,西欧,否,全部员工适用,,已导入
+Austria Holiday Calendar,Austria,奥地利,46388,Neujahr / New Year's Day,,西欧,是,全部员工适用,,暂不导入
+Austria Holiday Calendar,Austria,奥地利,46393,Heilige Drei Könige / Epiphany,,西欧,是,全部员工适用,,
+Austria Holiday Calendar,Austria,奥地利,46475,Ostermontag / Easter Monday,,西欧,是,全部员工适用,,
+Austria Holiday Calendar,Austria,奥地利,46508,Staatsfeiertag / Labour Day,,西欧,是,全部员工适用,,
+Austria Holiday Calendar,Austria,奥地利,46513,Christi Himmelfahrt / Ascension Day,,西欧,是,全部员工适用,,
+Austria Holiday Calendar,Austria,奥地利,46524,Pfingstmontag / Whit Monday,,西欧,是,全部员工适用,,
+Austria Holiday Calendar,Austria,奥地利,46534,Fronleichnam / Corpus Christi,,西欧,是,全部员工适用,,
+Austria Holiday Calendar,Austria,奥地利,46614,Mariä Himmelfahrt / Assumption Day,,西欧,是,全部员工适用,,
+Austria Holiday Calendar,Austria,奥地利,46686,Nationalfeiertag / Austrian National Day,,西欧,是,全部员工适用,,
+Austria Holiday Calendar,Austria,奥地利,46692,Allerheiligen / All Saints' Day,,西欧,是,全部员工适用,,
+Austria Holiday Calendar,Austria,奥地利,46729,Mariä Empfängnis / Immaculate Conception,,西欧,是,全部员工适用,,
+Austria Holiday Calendar,Austria,奥地利,46746,Christtag / Christmas Day,,西欧,是,全部员工适用,,
+Austria Holiday Calendar,Austria,奥地利,46747,Stephanitag / St Stephen's Day,,西欧,是,全部员工适用,,
+Switzerland Holiday Calendar,Switzerland,瑞士 苏黎世,46388,Neujahrstag / New Year's Day,,西欧,是,全部员工适用,苏黎世,暂不导入
+Switzerland Holiday Calendar,Switzerland,瑞士 苏黎世,46472,Karfreitag / Good Friday,,西欧,是,全部员工适用,苏黎世,
+Switzerland Holiday Calendar,Switzerland,瑞士 苏黎世,46475,Ostermontag / Easter Monday,,西欧,是,全部员工适用,苏黎世,
+Switzerland Holiday Calendar,Switzerland,瑞士 苏黎世,46508,Tag der Arbeit / Labour Day,,西欧,是,全部员工适用,苏黎世,
+Switzerland Holiday Calendar,Switzerland,瑞士 苏黎世,46513,Auffahrt / Ascension Day,,西欧,是,全部员工适用,苏黎世,
+Switzerland Holiday Calendar,Switzerland,瑞士 苏黎世,46524,Pfingstmontag / Whit Monday,,西欧,是,全部员工适用,苏黎世,
+Switzerland Holiday Calendar,Switzerland,瑞士全国,46600,Bundesfeiertag / Swiss National Day,,西欧,是,全部员工适用,苏黎世,
+Switzerland Holiday Calendar,Switzerland,瑞士 苏黎世,46746,Weihnachtstag / Christmas Day,,西欧,是,全部员工适用,苏黎世,
+Switzerland Holiday Calendar,Switzerland,瑞士 苏黎世,46747,Stephanstag / St Stephen's Day,,西欧,是,全部员工适用,苏黎世,
+France Hodiday Calendar,France,法国,46388,Jour de l’An / New Year's Day,,西欧,是,全部员工适用,,已导入
+France Hodiday Calendar,France,法国,46475,Lundi de Pâques / Easter Monday,,西欧,是,全部员工适用,,已导入
+France Hodiday Calendar,France,法国,46508,Fête du Travail / Labour Day,,西欧,是,全部员工适用,,已导入
+France Hodiday Calendar,France,法国,46513,Ascension / Ascension Day,,西欧,是,全部员工适用,,已导入
+France Hodiday Calendar,France,法国,46515,Victoire de 1945/ Victory in Europe Day (VE Day),,西欧,是,全部员工适用,,已导入
+France Hodiday Calendar,France,法国,46524,Lundi de Pentecôte / Whit Monday,这一天是小米的Journée de solidarité团结日，员工需正常上班，不获得额外工资,西欧,是,全部员工适用,,已导入
+France Hodiday Calendar,France,法国,46582,Fête nationale / Bastille Day,,西欧,是,全部员工适用,,已导入
+France Hodiday Calendar,France,法国,46614,Assomption / Assumption Day,,西欧,是,全部员工适用,,已导入
+France Hodiday Calendar,France,法国,46692,Toussaint / All Saints' Day,,西欧,是,全部员工适用,,已导入
+France Hodiday Calendar,France,法国,46702,Armistice de 1918/ Armistice Day,,西欧,是,全部员工适用,,已导入
+France Hodiday Calendar,France,法国,46746,Noël / Christmas Day,,西欧,是,全部员工适用,,已导入
+,Italy,意大利,46388,Capodanno,,西欧,是,全部员工适用,,已导入
+,Italy,意大利,46393,Epifania,,西欧,是,全部员工适用,,已导入
+,Italy,意大利,46474,Pasqua,,西欧,是,全部员工适用,,已导入
+,Italy,意大利,46475,Lunedì dell’Angelo,,西欧,是,全部员工适用,,已导入
+,Italy,意大利,46502,Festa della Liberazione,,西欧,是,全部员工适用,,已导入
+,Italy,意大利,46508,Festa del Lavoro,,西欧,是,全部员工适用,,已导入
+,Italy,意大利,46540,Festa della Repubblica,,西欧,是,全部员工适用,,已导入
+,Italy,意大利,46614,Assunzione di Maria Vergine (Ferragosto),,西欧,是,全部员工适用,,已导入
+,Italy,意大利,46664,Festa nazionale di San Francesco d’Assisi,,西欧,是,全部员工适用,,已导入
+,Italy,意大利,46692,Ognissanti,,西欧,是,全部员工适用,,已导入
+,Italy,意大利,46728,Sant’Ambrogio (festività patronale di Milano),,西欧,是,全部员工适用,,已导入
+,Italy,意大利,46729,Immacolata Concezione,,西欧,是,全部员工适用,,已导入
+,Italy,意大利,46746,Natale,,西欧,是,全部员工适用,,已导入
+,Italy,意大利,46747,Santo Stefano,,西欧,是,全部员工适用,,已导入
+,Spain,西班牙-全国,46388,Año nuevo,,西欧,是,全部员工适用,,已导入
+,Spain,西班牙-全国,46393,Epifanía del Señor,,西欧,是,全部员工适用,,已导入
+,Spain,西班牙-马德里+穆尔西亚,46465,San José,马德里+穆尔西亚地区放,西欧,是,部分员工适用,马德里+穆尔西亚地区员工使用,已导入
+,Spain,西班牙-马德里+穆尔西亚,46471,Jueves Santo,马德里+穆尔西亚地区放,西欧,是,部分员工适用,马德里+穆尔西亚地区员工使用,已导入
+,Spain,西班牙-全国,46472,Viernes Santo,,西欧,是,全部员工适用,,已导入
+,Spain,西班牙-巴塞罗那,46475,Lunes de Pascua Florida,只有巴塞罗那地区放,西欧,是,部分员工适用,巴塞罗那地区员工适用,已导入
+,Spain,西班牙-全国,46507,Fiesta del Trabajo,,西欧,是,全部员工适用,,已导入
+,Spain,西班牙-马德里,46521,San Isidro,只有马德里地区放,西欧,是,部分员工适用,马德里地区员工适用,已导入
+,Spain,西班牙-巴塞罗那,46524,Lunes de Pascua Granada,只有巴塞罗那地区放,西欧,是,部分员工适用,巴塞罗那地区员工适用,已导入
+,Spain,西班牙-穆尔西亚,46547,Día de la Región de Murcia,只有穆尔西亚地区放,西欧,是,部分员工适用,穆尔西亚地区员工适用,已导入
+,Spain,西班牙-巴塞罗那,46562,San Juan,只有巴塞罗那地区放,西欧,是,部分员工适用,巴塞罗那地区员工适用,已导入
+,Spain,西班牙-马德里,46615,Asunción de la Virgen (se traslada al lunes),只有马德里地区放,西欧,是,部分员工适用,马德里地区员工适用,已导入
+,Spain,西班牙-巴塞罗那,46640,Diada Nacional de Cataluña,只有巴塞罗那地区放,西欧,是,部分员工适用,巴塞罗那地区员工适用,已导入
+,Spain,西班牙-巴塞罗那,46654,Virgen de la Merced,只有巴塞罗那地区放,西欧,是,部分员工适用,巴塞罗那地区员工适用,已导入
+,Spain,西班牙-全国,46672,Fiesta Nacional Española,,西欧,是,全部员工适用,,已导入
+,Spain,西班牙-全国,46692, Día de Todos los Santos,,西欧,是,全部员工适用,,已导入
+,Spain,西班牙-马德里,46700,La Almudena,只有马德里地区放,西欧,是,部分员工适用,马德里地区员工适用,已导入
+,Spain,西班牙-全国,46727,Día de la Constitución Española,,西欧,是,全部员工适用,,已导入
+,Spain,西班牙-全国,46729,Inmaculada Concepción,,西欧,是,全部员工适用,,已导入
+,Spain,西班牙-全国,46745,Natividad del Señor,,西欧,是,全部员工适用,,已导入
+,Spain,西班牙-马德里,46752,fin de año,只有马德里地区放,西欧,是,部分员工适用,马德里地区员工适用,已导入
+,Portugal,葡萄牙,46388,Año Nuevo,,西欧,是,全部员工适用,,已导入
+,Portugal,葡萄牙,46472,Viernes Santo,,西欧,是,全部员工适用,,已导入
+,Portugal,葡萄牙,46474,Domingo de Pascua,,西欧,是,全部员工适用,,已导入
+,Portugal,葡萄牙,46502,Día de la Libertad,,西欧,是,全部员工适用,,已导入
+,Portugal,葡萄牙,46508,Día del Trabajador,,西欧,是,全部员工适用,,已导入
+,Portugal,葡萄牙,46534,Corpus Christi,,西欧,是,全部员工适用,,已导入
+,Portugal,葡萄牙,46548,"Día de Portugal, de Camões y de las Comunidades Portuguesas",,西欧,是,全部员工适用,,已导入
+,Portugal,葡萄牙,46551,Día de San Antonio (festivo municipal en Lisboa),,西欧,是,全部员工适用,里斯本地区法定假期,已导入
+,Portugal,葡萄牙,46614,Asunción de la Virgen María,,西欧,是,全部员工适用,,已导入
+,Portugal,葡萄牙,46665,Implantación de la República,,西欧,是,全部员工适用,,已导入
+,Portugal,葡萄牙,46692,Día de Todos los Santos,,西欧,是,全部员工适用,,已导入
+,Portugal,葡萄牙,46722,Restauración de la Independencia,,西欧,是,全部员工适用,,已导入
+,Portugal,葡萄牙,46729,Inmaculada Concepción,,西欧,是,全部员工适用,,已导入
+,Portugal,葡萄牙,46746,Navidad,,西欧,是,全部员工适用,,已导入
+,Lithuania,立陶宛,46388,New Year's Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Lithuania,立陶宛,46434,Independence Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Lithuania,立陶宛,46457,Restoration of Independence Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Lithuania,立陶宛,46474,Easter Sunday,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Lithuania,立陶宛,46475,Easter Monday,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Lithuania,立陶宛,46508,Labour Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Lithuania,立陶宛,46509,Mother's Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Lithuania,立陶宛,46544,Father's Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Lithuania,立陶宛,46562,St. John's Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Lithuania,立陶宛,46574,Statehood Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Lithuania,立陶宛,46614,Assumption Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Lithuania,立陶宛,46692,All Saints' Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Lithuania,立陶宛,46693,All Souls' Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Lithuania,立陶宛,46745,Christmas Eve,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Lithuania,立陶宛,46746,Christmas Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Lithuania,立陶宛,46747,Second Day of Christmas,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Poland,波兰,46388,New Year's Day (Nowy Rok),,东北欧,是,全部员工适用,,已导入
+,Poland,波兰,46393,Epiphany (Święto Trzech Króli),,东北欧,是,全部员工适用,,已导入
+,Poland,波兰,46474,Easter Sunday (Wielkanoc),,东北欧,是,全部员工适用,,已导入
+,Poland,波兰,46475,Easter Monday (Poniedziałek Wielkanocny),,东北欧,是,全部员工适用,,已导入
+,Poland,波兰,46508,Labour Day (Święto Pracy),,东北欧,是,全部员工适用,,已导入
+,Poland,波兰,46510,Constitution Day (Święto Konstytucji 3 Maja),,东北欧,是,全部员工适用,,已导入
+,Poland,波兰,46523,Pentecost / Whit Sunday (Zielone Świątki),,东北欧,是,全部员工适用,,已导入
+,Poland,波兰,46534,Corpus Christi (Boże Ciało),,东北欧,是,全部员工适用,,已导入
+,Poland,波兰,46614,Assumption of Mary / Polish Armed Forces Day (Wniebowzięcie NMP / Święto Wojska Polskiego),,东北欧,是,全部员工适用,,已导入
+,Poland,波兰,46692,All Saints' Day (Wszystkich Świętych),,东北欧,是,全部员工适用,,已导入
+,Poland,波兰,46702,Independence Day (Święto Niepodległości),,东北欧,是,全部员工适用,,已导入
+,Poland,波兰,46745,Christmas Eve (Wigilia Bożego Narodzenia),,东北欧,是,全部员工适用,,已导入
+,Poland,波兰,46746,Christmas Day (Boże Narodzenie - pierwszy dzień),,东北欧,是,全部员工适用,,已导入
+,Poland,波兰,46747,Second Day of Christmas (Drugi dzień Bożego Narodzenia),,东北欧,是,全部员工适用,,已导入
+,Czech,捷克,46388,New Year's Day / Restoration Day of the Independent Czech State (Nový rok / Den obnovy samostatného českého státu),,东北欧,是,全部员工适用,,已导入
+,Czech,捷克,46472,Good Friday (Velký pátek),,东北欧,是,全部员工适用,,已导入
+,Czech,捷克,46475,Easter Monday (Velikonoční pondělí),,东北欧,是,全部员工适用,,已导入
+,Czech,捷克,46508,Labour Day (Svátek práce),,东北欧,是,全部员工适用,,已导入
+,Czech,捷克,46515,Victory Day (Den vítězství),,东北欧,是,全部员工适用,,已导入
+,Czech,捷克,46573,Saints Cyril and Methodius Day (Den slovanských věrozvěstů Cyrila a Metoděje),,东北欧,是,全部员工适用,,已导入
+,Czech,捷克,46574,Jan Hus Day (Den upálení mistra Jana Husa),,东北欧,是,全部员工适用,,已导入
+,Czech,捷克,46658,St. Wenceslas Day / Czech Statehood Day (Den české státnosti),,东北欧,是,全部员工适用,,已导入
+,Czech,捷克,46688,Independent Czechoslovak State Day (Den vzniku samostatného československého státu),,东北欧,是,全部员工适用,,已导入
+,Czech,捷克,46708,Struggle for Freedom and Democracy Day (Den boje za svobodu a demokracii a Mezinárodní den studentstva),,东北欧,是,全部员工适用,,已导入
+,Czech,捷克,46745,Christmas Eve (Štědrý den),,东北欧,是,全部员工适用,,已导入
+,Czech,捷克,46746,Christmas Day (1. svátek vánoční),,东北欧,是,全部员工适用,,已导入
+,Czech,捷克,46747,St. Stephen's Day / Second Day of Christmas (2. svátek vánoční),,东北欧,是,全部员工适用,,已导入
+,Ukraine,乌克兰,46388,New Year's Day,,东北欧,,全部员工适用,,暂不导入,27年1月底根据国家安排决定是否恢复公共假期设置
+,Ukraine,乌克兰,46454,International Women's Day,,东北欧,,全部员工适用,,暂不导入
+,Ukraine,乌克兰,46508,Labour Day,,东北欧,,全部员工适用,,暂不导入
+,Ukraine,乌克兰,46509,Orthodox Easter Sunday,,东北欧,,全部员工适用,,暂不导入
+,Ukraine,乌克兰,46515,Day of Remembrance and Victory over Nazism,,东北欧,,全部员工适用,,暂不导入
+,Ukraine,乌克兰,46558,Orthodox Pentecost,,东北欧,,全部员工适用,,暂不导入
+,Ukraine,乌克兰,46566,Constitution Day,,东北欧,,全部员工适用,,暂不导入
+,Ukraine,乌克兰,46583,Ukrainian Statehood Day,,东北欧,,全部员工适用,,暂不导入
+,Ukraine,乌克兰,46623,Independence Day,,东北欧,,全部员工适用,,暂不导入
+,Ukraine,乌克兰,46661,Defenders of Ukraine Day,,东北欧,,全部员工适用,,暂不导入
+,Ukraine,乌克兰,46746,Christmas Day,,东北欧,,全部员工适用,,暂不导入
+,Bulgaria,保加利亚,46388,New Year's Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Bulgaria,保加利亚,46449,Liberation Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Bulgaria,保加利亚,46507,Orthodox Good Friday,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Bulgaria,保加利亚,46508,Labour Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Bulgaria,保加利亚,46509,Orthodox Easter Sunday,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Bulgaria,保加利亚,46510,Orthodox Easter Monday,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Bulgaria,保加利亚,46511,Substitute Holiday for Labour Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Bulgaria,保加利亚,46513,St. George's Day / Army Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Bulgaria,保加利亚,46531,Culture and Literacy Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Bulgaria,保加利亚,46636,Unification Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Bulgaria,保加利亚,46652,Independence Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Bulgaria,保加利亚,46745,Christmas Eve,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Bulgaria,保加利亚,46746,Christmas Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Bulgaria,保加利亚,46747,Second Day of Christmas,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Bulgaria,保加利亚,46748,Substitute Holiday,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Bulgaria,保加利亚,46749,Substitute Holiday,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Moldova,摩尔多瓦,46388,New Year's Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Moldova,摩尔多瓦,46394,Orthodox Christmas,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Moldova,摩尔多瓦,46395,Orthodox Christmas Holiday,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Moldova,摩尔多瓦,46454,International Women's Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Moldova,摩尔多瓦,46508,Labour Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Moldova,摩尔多瓦,46509,Orthodox Easter Sunday,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Moldova,摩尔多瓦,46510,Orthodox Easter Monday,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Moldova,摩尔多瓦,46516,Victory Day / Europe Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Moldova,摩尔多瓦,46517,Memorial Easter (Paștele Blajinilor),,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Moldova,摩尔多瓦,46539,International Children's Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Moldova,摩尔多瓦,46626,Independence Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Moldova,摩尔多瓦,46630,Romanian Language Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Moldova,摩尔多瓦,46746,Christmas Day,,东北欧,是,全部员工适用,,已导入,,,,,,,,,,
+,Norway,挪威,46388,New Year's Day,,东北欧,是,全部员工适用,,已导入
+,Norway,挪威,46471,Maundy Thursday,,东北欧,是,全部员工适用,,已导入
+,Norway,挪威,46472,Good Friday,,东北欧,是,全部员工适用,,已导入
+,Norway,挪威,46474,Easter Sunday,,东北欧,是,全部员工适用,,已导入
+,Norway,挪威,46475,Easter Monday,,东北欧,是,全部员工适用,,已导入
+,Norway,挪威,46508,Labour Day,,东北欧,是,全部员工适用,,已导入
+,Norway,挪威,46513,Ascension Day,,东北欧,是,全部员工适用,,已导入
+,Norway,挪威,46523,Whit Sunday / Pentecost,,东北欧,是,全部员工适用,,已导入
+,Norway,挪威,46524,Constitution Day,,东北欧,是,全部员工适用,,已导入
+,Norway,挪威,46746,Christmas Day,,东北欧,是,全部员工适用,,已导入
+,Norway,挪威,46747,Boxing Day,,东北欧,是,全部员工适用,,已导入
+,Sweden,瑞典,46388,New Year’s Day / Nyårsdagen,,东北欧,是,全部员工适用,,已导入
+,Sweden,瑞典,46393,Epiphany / Trettondedag jul,,东北欧,是,全部员工适用,,已导入
+,Sweden,瑞典,46472,Good Friday / Långfredagen,,东北欧,是,全部员工适用,,已导入
+,Sweden,瑞典,46474,Easter Sunday / Påskdagen,,东北欧,是,全部员工适用,,已导入
+,Sweden,瑞典,46475,Easter Monday / Annandag påsk,,东北欧,是,全部员工适用,,已导入
+,Sweden,瑞典,46508,May Day / Första maj,,东北欧,是,全部员工适用,,已导入
+,Sweden,瑞典,46513,Ascension Day / Kristi himmelsfärdsdag,,东北欧,是,全部员工适用,,已导入
+,Sweden,瑞典,46514,collective agreement day,,东北欧,是,全部员工适用,集体协议要求放假,已导入
+,Sweden,瑞典,46523,Whit Sunday / Pingstdagen,,东北欧,是,全部员工适用,,已导入
+,Sweden,瑞典,46544,National Day of Sweden / Sveriges nationaldag,,东北欧,是,全部员工适用,,已导入
+,Sweden,瑞典,46563,Midsummer's Eve / Midsommarafton,,东北欧,是,全部员工适用,,已导入
+,Sweden,瑞典,46564,Midsummer Day / Midsommardagen,,东北欧,是,全部员工适用,,已导入
+,Sweden,瑞典,46697,All Saints’ Day / Alla helgons dag,,东北欧,是,全部员工适用,,已导入
+,Sweden,瑞典,46745,Christmas Eve / Julafton,,东北欧,是,全部员工适用,,已导入
+,Sweden,瑞典,46746,Christmas Day / Juldagen,,东北欧,是,全部员工适用,,已导入
+,Sweden,瑞典,46747,Boxing Day / Annandag jul,,东北欧,是,全部员工适用,,已导入
+,Sweden,瑞典,46752,New Year's Eve / Nyårsafton,,东北欧,是,全部员工适用,,已导入
+,Denmark,丹麦,46388,New Year’s Day / Nytårsdag,,东北欧,是,全部员工适用,,已导入
+,Denmark,丹麦,46471,Maundy Thursday / Skærtorsdag,,东北欧,是,全部员工适用,,已导入
+,Denmark,丹麦,46472,Good Friday / Langfredag,,东北欧,是,全部员工适用,,已导入
+,Denmark,丹麦,46474,Easter Sunday / Påskedag,,东北欧,是,全部员工适用,,已导入
+,Denmark,丹麦,46475,Easter Monday / 2. Påskedag,,东北欧,是,全部员工适用,,已导入
+,Denmark,丹麦,46513,Ascension Day / Kristi Himmelfartsdag,,东北欧,是,全部员工适用,,已导入
+,Denmark,丹麦,46523,Whit Sunday / Pinsedag,,东北欧,是,全部员工适用,,已导入
+,Denmark,丹麦,46524,Whit Monday / 2. Pinsedag,,东北欧,是,全部员工适用,,已导入
+,Denmark,丹麦,46746,Christmas Day / Juledag,,东北欧,是,全部员工适用,,已导入
+,Denmark,丹麦,46747,Christmas Day / 2. juledag,,东北欧,是,全部员工适用,,已导入
+,Finland,芬兰,46388,New Year’s Day / Uudenvuodenpäivä,,东北欧,是,全部员工适用,,已导入
+,Finland,芬兰,46393,Epiphany / Loppiainen,,东北欧,是,全部员工适用,,已导入
+,Finland,芬兰,46472,Good Friday / Pitkäperjantai,,东北欧,是,全部员工适用,,已导入
+,Finland,芬兰,46474,Easter Sunday / Pääsiäispäivä,,东北欧,是,全部员工适用,,已导入
+,Finland,芬兰,46475,Easter Monday / 2. pääsiäispäivä,,东北欧,是,全部员工适用,,已导入
+,Finland,芬兰,46508,May Day / Vappu,,东北欧,是,全部员工适用,,已导入
+,Finland,芬兰,46513,Ascension Day / Helatorstai,,东北欧,是,全部员工适用,,已导入
+,Finland,芬兰,46523,Whit Sunday / Helluntaipäivä,,东北欧,是,全部员工适用,,已导入
+,Finland,芬兰,46563,Midsummer's Eve / Juhannusaatto,,东北欧,是,全部员工适用,,已导入
+,Finland,芬兰,46564,Midsummer Day / Juhannuspäivä,,东北欧,是,全部员工适用,,已导入
+,Finland,芬兰,46697,All Saints' Day / Pyhäinpäivä,,东北欧,是,全部员工适用,,已导入
+,Finland,芬兰,46727,Independence Day / Itsenäisyyspäivä,,东北欧,是,全部员工适用,,已导入
+,Finland,芬兰,46745,Christmas Eve / Jouluaatto,,东北欧,是,全部员工适用,,已导入
+,Finland,芬兰,46746,Christmas Day / Joulupäivä,,东北欧,是,全部员工适用,,已导入
+,Finland,芬兰,46747,2nd Day of Christmas / 2. joulupäivä,,东北欧,是,全部员工适用,,已导入
+,Bosnia & Herzegovina,波黑,46388,New Year,,东北欧,是,全部员工适用,,已导入
+,Bosnia & Herzegovina,波黑,46389,New Year Holiday,,东北欧,是,全部员工适用,,已导入
+,Bosnia & Herzegovina,波黑,46393,Orthodox Christmas Eve,东正教员工,东北欧,是,部分员工适用,东正教员工适用,已导入
+,Bosnia & Herzegovina,波黑,46394,Orthodox Christmas Day,东正教员工,东北欧,是,部分员工适用,东正教员工适用,已导入
+,Bosnia & Herzegovina,波黑,46447,Independence Day,,东北欧,是,全部员工适用,,已导入
+,Bosnia & Herzegovina,波黑,46455,"Eid al-Adha, Day 1",伊斯兰教员工,东北欧,是,部分员工适用,伊斯兰教员工适用,已导入
+,Bosnia & Herzegovina,波黑,46456,"Eid al-Adha, Day 2",伊斯兰教员工,东北欧,是,部分员工适用,伊斯兰教员工适用,已导入
+,Bosnia & Herzegovina,波黑,46472,Good Friday (Catholic),天主教员工,东北欧,是,部分员工适用,天主教员工适用,已导入
+,Bosnia & Herzegovina,波黑,46474,Easter Sunday (Catholic),天主教员工,东北欧,是,部分员工适用,天主教员工适用,已导入
+,Bosnia & Herzegovina,波黑,46475,Easter Monday (Catholic),天主教员工,东北欧,是,部分员工适用,天主教员工适用,已导入
+,Bosnia & Herzegovina,波黑,46507,Good Friday (Orthodox),东正教员工,东北欧,是,部分员工适用,东正教员工适用,已导入
+,Bosnia & Herzegovina,波黑,46508,Labour Day,,东北欧,是,全部员工适用,,已导入
+,Bosnia & Herzegovina,波黑,46509,Labour Day (2nd Day),,东北欧,是,全部员工适用,,已导入
+,Bosnia & Herzegovina,波黑,46510,Labour Day (Substitute Day),,东北欧,是,全部员工适用,,已导入
+,Bosnia & Herzegovina,波黑,46523,Eid al-Adha (Kurban Bajram),伊斯兰教员工,东北欧,是,部分员工适用,伊斯兰教员工适用,已导入
+,Bosnia & Herzegovina,波黑,46524,Eid al-Adha (Kurban Bajram) Day 2,伊斯兰教员工,东北欧,是,部分员工适用,伊斯兰教员工适用,已导入
+,Bosnia & Herzegovina,波黑,46716,Statehood Day of Bosnia and Herzegovina,,东北欧,是,全部员工适用,,已导入
+,Bosnia & Herzegovina,波黑,46745,Christmas Eve (Catholic),天主教员工,东北欧,是,部分员工适用,天主教员工适用,已导入
+,Bosnia & Herzegovina,波黑,46746,Christmas Day (Catholic),天主教员工,东北欧,是,部分员工适用,天主教员工适用,已导入
+,Serbia,塞尔维亚,46388,New Year,,东北欧,是,全部员工适用,,已导入
+,Serbia,塞尔维亚,46389,New Year,Saturday,东北欧,是,全部员工适用,,已导入
+,Serbia,塞尔维亚,46394,Christmas (Orthodox),,东北欧,是,全部员工适用,,已导入
+,Serbia,塞尔维亚,46433,Statehood Day,,东北欧,是,全部员工适用,,已导入
+,Serbia,塞尔维亚,46434,Statehood Day,,东北欧,是,全部员工适用,,已导入
+,Serbia,塞尔维亚,46455,Ramadan Bayram,伊斯兰教,东北欧,是,部分员工适用,伊斯兰教员工适用,已导入
+,Serbia,塞尔维亚,46472,Catholic Good Friday,天主教、基督教,东北欧,是,部分员工适用,天主教、基督教员工适用,已导入
+,Serbia,塞尔维亚,46473,Catholic Good  Saturday,天主教、基督教，Saturday,东北欧,是,部分员工适用,天主教、基督教员工适用,已导入
+,Serbia,塞尔维亚,46474,Catholic Good Sunday,天主教、基督教，Sunday,东北欧,是,部分员工适用,天主教、基督教员工适用,已导入
+,Serbia,塞尔维亚,46475,Catholic Good Monday,天主教、基督教,东北欧,是,部分员工适用,天主教、基督教员工适用,已导入
+,Serbia,塞尔维亚,46507,Orthodox Good Friday,,东北欧,是,全部员工适用,,已导入
+,Serbia,塞尔维亚,46508,Labor Day,Saturday,东北欧,是,全部员工适用,,已导入
+,Serbia,塞尔维亚,46509,Orthodox Easter / Labour Day,Sunday,东北欧,是,全部员工适用,,已导入
+,Serbia,塞尔维亚,46510,Orthodox Easter Monday,,东北欧,是,全部员工适用,,已导入
+,Serbia,塞尔维亚,46511,Substitute Day for Labour Day,,东北欧,是,全部员工适用,,已导入
+,Serbia,塞尔维亚,46523,Kurban Bayram (First Day),伊斯兰教，Sunday,东北欧,是,部分员工适用,伊斯兰教员工适用,已导入
+,Serbia,塞尔维亚,46671,Yom Kippur,犹太教,东北欧,是,部分员工适用,犹太教员工适用,已导入
+,Serbia,塞尔维亚,46702,Armistice Day (World War I),,东北欧,是,全部员工适用,,已导入
+,Serbia,塞尔维亚,46746,Catholic Christmas (First Day),天主教、基督教， Saturday,东北欧,是,部分员工适用,天主教、基督教员工适用,已导入
+,North Macedonia,北马其顿,46388,New Year' Day,,东北欧,是,全部员工适用,,已导入
+,North Macedonia,北马其顿,46393,Orthodox Christmas Eve,东正教员工,东北欧,是,部分员工适用,东正教员工适用,已导入
+,North Macedonia,北马其顿,46394,Orthodox Christmas Day,,东北欧,是,全部员工适用,,已导入
+,North Macedonia,北马其顿,46406,Epiphany (Orthodox),东正教员工,东北欧,是,部分员工适用,东正教员工适用,已导入
+,North Macedonia,北马其顿,46414,Saint Sava Day,塞尔维亚族员工,东北欧,是,部分员工适用,,暂不导入,,,,,,,,,,
+,North Macedonia,北马其顿,46455,Eid al-Fitr ,,东北欧,是,全部员工适用,,已导入
+,North Macedonia,北马其顿,46475,Catholic Easter Monday,天主教员工,东北欧,是,部分员工适用,天主教员工适用,已导入
+,North Macedonia,北马其顿,46485,International Roma Day,罗姆族员工,东北欧,是,部分员工适用,,暂不导入,,,,,,,,,,
+,North Macedonia,北马其顿,46507,Orthodox Good Friday,东正教员工,东北欧,是,部分员工适用,东正教员工适用,已导入
+,North Macedonia,北马其顿,46508,Labor Day,,东北欧,是,全部员工适用,,已导入
+,North Macedonia,北马其顿,46510,Orthodox Easter Monday,,东北欧,是,全部员工适用,,已导入
+,North Macedonia,北马其顿,46523,Eid al-Adha / Kurban Bayram,伊斯兰教员工,东北欧,是,部分员工适用,伊斯兰教员工适用,已导入
+,North Macedonia,北马其顿,46530,National Day of the Vlachs,弗拉赫族员工,东北欧,是,部分员工适用,,暂不导入,,,,,,,,,,
+,North Macedonia,北马其顿,46531,Saints Cyril and Methodius Day,,东北欧,是,全部员工适用,,已导入
+,North Macedonia,北马其顿,46556,Friday before Pentecost,东正教员工,东北欧,是,部分员工适用,东正教员工适用,已导入
+,North Macedonia,北马其顿,46601,Republic Day,,东北欧,是,全部员工适用,,已导入
+,North Macedonia,北马其顿,46627,Feast of the Assumption of Mary (Orthodox),东正教员工,东北欧,是,部分员工适用,东正教员工适用,已导入
+,North Macedonia,北马其顿,46638,Independence Day,,东北欧,是,全部员工适用,,已导入
+,North Macedonia,北马其顿,46671,Day of People’s Uprising ,,东北欧,是,全部员工适用,,已导入
+,North Macedonia,北马其顿,46683,Day of the Macedonian Revolutionary Struggle,,东北欧,是,全部员工适用,,已导入
+,North Macedonia,北马其顿,46692,All Saints' Day,天主教员工,东北欧,是,部分员工适用,天主教员工适用,已导入
+,North Macedonia,北马其顿,46713,Albanian Alphabet Day,阿尔巴尼亚族员工,东北欧,是,部分员工适用,,暂不导入,,,,,,,,,,
+,North Macedonia,北马其顿,46729,Saint Clement of Ohrid Day,,东北欧,是,全部员工适用,,已导入
+,North Macedonia,北马其顿,46742,Turkish Language Teaching Day,土耳其族员工,东北欧,是,部分员工适用,,暂不导入,,,,,,,,,,
+,North Macedonia,北马其顿,46746,Catholic Christmas,天主教员工,东北欧,是,部分员工适用,天主教员工适用,已导入
+,Croatia,克罗地亚,46388,New Year‘s Day,,东北欧,是,全部员工适用,,已导入
+,Croatia,克罗地亚,46393,Epiphany ,,东北欧,是,全部员工适用,,已导入
+,Croatia,克罗地亚,46474,Easter Sunday,Sunday,东北欧,是,全部员工适用,,已导入
+,Croatia,克罗地亚,46475,Easter Monday,,东北欧,是,全部员工适用,,已导入
+,Croatia,克罗地亚,46508,Labour Day ,Saturday,东北欧,是,全部员工适用,,已导入
+,Croatia,克罗地亚,46534,Corpus Christi,,东北欧,是,全部员工适用,,已导入
+,Croatia,克罗地亚,46537,Statehood Day,Sunday,东北欧,是,全部员工适用,,已导入
+,Croatia,克罗地亚,46560,Anti-Fascist Struggle Day ,,东北欧,是,全部员工适用,,已导入
+,Croatia,克罗地亚,46604,Victory and Homeland Thanksgiving Day & Croatian Veterans day ,,东北欧,是,全部员工适用,,已导入
+,Croatia,克罗地亚,46614,Assumption of the Blessed Virgin Mary ,Sunday,东北欧,是,全部员工适用,,已导入
+,Croatia,克罗地亚,46692,All Saints' Day,,东北欧,是,全部员工适用,,已导入
+,Croatia,克罗地亚,46709, Remembrance day for the Victims of the Homeland War,,东北欧,是,全部员工适用,,已导入
+,Croatia,克罗地亚,46746,Christmas Day ,Saturday,东北欧,是,全部员工适用,,已导入
+,Croatia,克罗地亚,46747,St. Stephen's Day,Sunday,东北欧,是,全部员工适用,,已导入
+,Slovakia,斯洛伐克,46388,Day of the Establishment of the Slovak Republic,,东北欧,是,全部员工适用,,已导入
+,Slovakia,斯洛伐克,46393,Epiphany (Three Kings' Day),,东北欧,是,全部员工适用,,已导入
+,Slovakia,斯洛伐克,46472,Good Friday,,东北欧,是,全部员工适用,,已导入
+,Slovakia,斯洛伐克,46475,Easter Monday,,东北欧,是,全部员工适用,,已导入
+,Slovakia,斯洛伐克,46508,Labour Day,,东北欧,是,全部员工适用,,已导入
+,Slovakia,斯洛伐克,46515,Day of Victory over Fascism,,东北欧,是,全部员工适用,,已导入
+,Slovakia,斯洛伐克,46573,St. Cyril and Methodius Day,,东北欧,是,全部员工适用,,已导入
+,Slovakia,斯洛伐克,46628,Slovak National Uprising Anniversary,,东北欧,是,全部员工适用,,已导入
+,Slovakia,斯洛伐克,46645,Day of Our Lady of Seven Sorrows,,东北欧,是,全部员工适用,,已导入
+,Slovakia,斯洛伐克,46692,All Saints’ Day,,东北欧,是,全部员工适用,,已导入
+,Slovakia,斯洛伐克,46745,Chrismas EVE,,东北欧,是,全部员工适用,,已导入
+,Slovakia,斯洛伐克,46746,Christmas Day,,东北欧,是,全部员工适用,,已导入
+,Slovakia,斯洛伐克,46747,St. Stephen's Day (Second Day of Christmas),,东北欧,是,全部员工适用,,已导入
+,Slovenia,斯洛文尼亚,,,,东北欧,是,全部员工适用,,暂不导入
+,Greece,希腊,2027/01/01,New Year's Day,,东北欧,是,全部员工适用,,已导入
+,Greece,希腊,2027/01/06,Epiphany,,东北欧,是,全部员工适用,,已导入
+,Greece,希腊,2027/03/15 ,Clean Monday,,东北欧,否,全部员工适用,,已导入
+,Greece,希腊,2027/03/25 ,Greek Independence Day ,,东北欧,是,全部员工适用,,已导入
+,Greece,希腊,2027/04/30 ,Orthodox Good Friday,,东北欧,否,全部员工适用,,已导入
+,Greece,希腊,2027/05/01 ,Labour Day,因恰逢圣周六，将根据部长决定调整至其他工作日；补假日期尚未正式确认,东北欧,是,全部员工适用,,已导入
+,Greece,希腊,2027/05/02 ,Orthodox Easter Sunday,该天为周日,东北欧,否,全部员工适用,,已导入
+,Greece,希腊,2027/05/03,Orthodox Easter Monday ,,东北欧,是,全部员工适用,,已导入
+,Greece,希腊,2027/06/21 ,Whit Monday (Holy Spirit Day),,东北欧,否,全部员工适用,,已导入
+,Greece,希腊,2027/08/15 ,Assumption of the Virgin Mary,,东北欧,是,全部员工适用,,已导入
+,Greece,希腊,2027/10/28 ,Ochi Day (National Holiday) ,,东北欧,是,全部员工适用,,已导入
+,Greece,希腊, 2027/12/25 ,Christmas Day,,东北欧,是,全部员工适用,,已导入
+,Greece,希腊, 2027/12/26 ,Second Day of Christmas,,东北欧,是,全部员工适用,,已导入
+,Hungary,匈牙利,46388,New Year's Day,,东北欧,是,全部员工适用,,已导入
+,Hungary,匈牙利,46461,National Day (1848 Revolution),,东北欧,是,全部员工适用,,已导入
+,Hungary,匈牙利,46472,Good Friday,,东北欧,是,全部员工适用,,已导入
+,Hungary,匈牙利,46475,Easter Monday,,东北欧,是,全部员工适用,,已导入
+,Hungary,匈牙利,46508,Labour Day,,东北欧,是,全部员工适用,,已导入
+,Hungary,匈牙利,46524,Whit Monday,,东北欧,是,全部员工适用,,已导入
+,Hungary,匈牙利,46619,State Foundation Day,,东北欧,是,全部员工适用,,已导入
+,Hungary,匈牙利,46683,1956 Revolution Memorial Day,,东北欧,是,全部员工适用,,已导入
+,Hungary,匈牙利,46692,All Saints’ Day,,东北欧,是,全部员工适用,,已导入
+,Hungary,匈牙利,46745,Christmas Day,,东北欧,是,全部员工适用,,已导入
+,Hungary,匈牙利,46746,Christmas Day,,东北欧,是,全部员工适用,,已导入
+,Hungary,匈牙利,46747,Second Day of Christmas,,东北欧,是,全部员工适用,,已导入
+,Romania,罗马尼亚,46388,New Year's Day (Anul Nou),,东北欧,是,全部员工适用,,已导入
+,Romania,罗马尼亚,46389,Day after New Year's Day (Anul Nou),,东北欧,是,全部员工适用,,已导入
+,Romania,罗马尼亚,46393,Epiphany (Bobotează),,东北欧,是,全部员工适用,,已导入
+,Romania,罗马尼亚,46394,Saint John the Baptist (Sfântul Ion),,东北欧,是,全部员工适用,,已导入
+,Romania,罗马尼亚,46411,Union Day/Small Union (Unirea Principatelor Române/Mica Unire),,东北欧,是,全部员工适用,,已导入
+,Romania,罗马尼亚,46507,Good Friday (Vinerea mare),,东北欧,是,全部员工适用,,已导入
+,Romania,罗马尼亚,46508,Labour Day (Ziua Muncii),,东北欧,是,全部员工适用,,已导入
+,Romania,罗马尼亚,46509,Easter Sunday (Paștele),,东北欧,是,全部员工适用,,已导入
+,Romania,罗马尼亚,46510,Easter Monday (Paștele),,东北欧,是,全部员工适用,,已导入
+,Romania,罗马尼亚,46539,Children's Day (Ziua Copilului),,东北欧,是,全部员工适用,,已导入
+,Romania,罗马尼亚,46558,Pentecost (Rusaliile),,东北欧,是,全部员工适用,,已导入
+,Romania,罗马尼亚,46559,Whit Monday (Rusaliile),,东北欧,是,全部员工适用,,已导入
+,Romania,罗马尼亚,46614,Dormition of the Theotokos (Adormirea Maicii Domnului/Sfânta Maria Mare),,东北欧,是,全部员工适用,,已导入
+,Romania,罗马尼亚,46721,St. Andrew's Day (Sfântul Andrei),,东北欧,是,全部员工适用,,已导入
+,Romania,罗马尼亚,46722,National Day/Great Union (Ziua Națională/Marea Unire),,东北欧,是,全部员工适用,,已导入
+,Romania,罗马尼亚,46746,Christmas Day (Crăciunul),,东北欧,是,全部员工适用,,已导入
+,Romania,罗马尼亚,46747,St. Stephen's Day (Crăciunul),,东北欧,是,全部员工适用,,已导入
+,India,印度,,,,南亚,,,,暂不导入
+,Bangladesh,孟加拉国,,,,南亚,,,,暂不导入
+,Nepal,尼泊尔,,,,南亚,,,,暂不导入
+,Sri Lanka,斯里兰卡,,,,南亚,,,,暂不导入
+,Argentina,阿根廷,46388,New Year's Day,,拉美,是,全部员工适用,,已导入
+,Argentina,阿根廷,46426,Carnival,,拉美,是,全部员工适用,,已导入
+,Argentina,阿根廷,46427,Carnival,,拉美,是,全部员工适用,,已导入
+,Argentina,阿根廷,46470,National Day of Remembrance for Truth and Justice,,拉美,是,全部员工适用,,已导入
+,Argentina,阿根廷,46472,Good Friday,,拉美,是,全部员工适用,,已导入
+,Argentina,阿根廷,46479,Day of the Veterans and Fallen of the Malvinas War,,拉美,是,全部员工适用,,已导入
+,Argentina,阿根廷,46508,Labour Day,,拉美,是,全部员工适用,,已导入
+,Argentina,阿根廷,46532,May Revolution Day,,拉美,是,全部员工适用,,已导入
+,Argentina,阿根廷,46558,Anniversary of the Death of General Manuel Belgrano,,拉美,是,全部员工适用,,已导入
+,Argentina,阿根廷,46559,Anniversary of the passing of General Martín Miguel de Güemes,,拉美,是,全部员工适用,,已导入
+,Argentina,阿根廷,46577,Independence Day,,拉美,是,全部员工适用,,已导入
+,Argentina,阿根廷,46615,Anniversary of the Death of General José de San Martín,,拉美,是,全部员工适用,,已导入
+,Argentina,阿根廷,46671,Day of Respect for Cultural Diversity,,拉美,是,全部员工适用,,已导入
+,Argentina,阿根廷,46711,National Sovereignty Day,,拉美,是,全部员工适用,,已导入
+,Argentina,阿根廷,46729,Immaculate Conception Day,,拉美,是,全部员工适用,,已导入
+,Argentina,阿根廷,46746,Christmas Day,,拉美,是,全部员工适用,,已导入
+,Bolivia,玻利维亚,46388,New Year's Day,,拉美,是,全部员工适用,,已导入
+,Bolivia,玻利维亚,46409,Plurinational State of Bolivia Foundation Day,,拉美,是,全部员工适用,,已导入
+,Bolivia,玻利维亚,46426,Carnival,,拉美,是,全部员工适用,,已导入
+,Bolivia,玻利维亚,46427,Carnival,,拉美,是,全部员工适用,,已导入
+,Bolivia,玻利维亚,46472,Good Friday,,拉美,是,全部员工适用,,已导入
+,Bolivia,玻利维亚,46508,Labour Day,,拉美,是,全部员工适用,,已导入
+,Bolivia,玻利维亚,46534,Corpus Cristi,,拉美,是,全部员工适用,,已导入
+,Bolivia,玻利维亚,46559,Aymara New Year,,拉美,是,全部员工适用,,已导入
+,Bolivia,玻利维亚,46605,Independence Day,,拉美,是,全部员工适用,,已导入
+,Bolivia,玻利维亚,46693,All Souls' Day,,拉美,是,全部员工适用,,已导入
+,Bolivia,玻利维亚,46746,Christmas Day,,拉美,是,全部员工适用,,已导入
+,Mexico,墨西哥,46388,New Year’s Day,,拉美,是,全部员工适用,,已导入
+,Mexico,墨西哥,46419,Constitution Day,,拉美,是,全部员工适用,,已导入
+,Mexico,墨西哥,46461,Benito Juárez’s Birthday,,拉美,是,全部员工适用,,已导入
+,Mexico,墨西哥,46471,Jueves Santo,,拉美,否,部分员工适用,仅办公室人员适用（包括新零售办公室人员）,已导入
+,Mexico,墨西哥,46472,Viernes Santo,,拉美,否,部分员工适用,仅办公室人员适用（包括新零售办公室人员）,已导入
+,Mexico,墨西哥,46508,Labour Day,周六,拉美,是,全部员工适用,,已导入
+,Mexico,墨西哥,46517,Mother's Day,,拉美,否,部分员工适用,仅母亲员工适用（包括新零售和非新零售）,已导入
+,Mexico,墨西哥,46646,Independence Day,,拉美,是,全部员工适用,,已导入
+,Mexico,墨西哥,46693,Day of the Dead,,拉美,否,部分员工适用,仅办公室人员适用（包括新零售办公室人员）,已导入
+,Mexico,墨西哥,46706,Revolution Day,,拉美,是,全部员工适用,,已导入
+,Mexico,墨西哥,46746,Christmas Day,周六,拉美,是,全部员工适用,,已导入
+,Peru,秘鲁,46388,New Year's Day,,拉美,是,全部员工适用,,已导入
+,Peru,秘鲁,46471,Maundy Thursday,,拉美,是,全部员工适用,,已导入
+,Peru,秘鲁,46472,Good Friday,,拉美,是,全部员工适用,,已导入
+,Peru,秘鲁,46508,Labour Day,,拉美,是,全部员工适用,,已导入
+,Peru,秘鲁,46545,Battle of Arica and Flag Day,,拉美,是,全部员工适用,,已导入
+,Peru,秘鲁,46567,Saints Peter and Paul Day,,拉美,是,全部员工适用,,已导入
+,Peru,秘鲁,46591,Peruvian Air Force Day,,拉美,是,全部员工适用,,已导入
+,Peru,秘鲁,46596,Independence Day,,拉美,是,全部员工适用,,已导入
+,Peru,秘鲁,46597,Independence Day,,拉美,是,全部员工适用,,已导入
+,Peru,秘鲁,46605,Battle of Junín,,拉美,是,全部员工适用,,已导入
+,Peru,秘鲁,46629,Saint Rose of Lima Day,,拉美,是,全部员工适用,,已导入
+,Peru,秘鲁,46668,Battle of Angamos,,拉美,是,全部员工适用,,已导入
+,Peru,秘鲁,46692,All Saints' Day,,拉美,是,全部员工适用,,已导入
+,Peru,秘鲁,46729,Immaculate Conception Day,,拉美,是,全部员工适用,,已导入
+,Peru,秘鲁,46730,Battle of Ayacucho,,拉美,是,全部员工适用,,已导入
+,Peru,秘鲁,46746,Christmas Day,,拉美,是,全部员工适用,,已导入
+,Chile,智利,46388,New Year's Day,,拉美,是,全部员工适用,,已导入
+,Chile,智利,46472,Good Friday,,拉美,是,全部员工适用,,已导入
+,Chile,智利,46473,Holy Saturday,周六,拉美,是,全部员工适用,,已导入
+,Chile,智利,46508,Labour Day,周六,拉美,是,全部员工适用,,已导入
+,Chile,智利,46528,Navy Day,,拉美,是,全部员工适用,,已导入
+,Chile,智利,46559,National Indigenous Peoples Day,,拉美,是,全部员工适用,,已导入
+,Chile,智利,46566,Feast of St Peter and St Paul,,拉美,是,全部员工适用,,已导入
+,Chile,智利,46584,Our Lady of Mount Carmel,,拉美,是,全部员工适用,,已导入
+,Chile,智利,46614,Assumption Day,周日,拉美,是,全部员工适用,,已导入
+,Chile,智利,46647,Additional National Holiday,,拉美,是,全部员工适用,,已导入
+,Chile,智利,46648,Independence Day,周六,拉美,是,全部员工适用,,已导入
+,Chile,智利,46649,Army Day,周日,拉美,是,全部员工适用,,已导入
+,Chile,智利,46671,Meeting of Two Worlds,,拉美,是,全部员工适用,,已导入
+,Chile,智利,46691,Reformation Day,周日,拉美,是,全部员工适用,,已导入
+,Chile,智利,46692,All Saints' Day,,拉美,是,全部员工适用,,已导入
+,Chile,智利,46729,Immaculate Conception,,拉美,是,全部员工适用,,已导入
+,Chile,智利,46746,Christmas Day,周六,拉美,是,全部员工适用,,已导入
+,Colombia,哥伦比亚,46388,New Year's Day,,拉美,是,全部员工适用,,已导入
+,Colombia,哥伦比亚,46398,Epiphany,,拉美,是,全部员工适用,,已导入
+,Colombia,哥伦比亚,46468,Saint Joseph's Day,,拉美,是,全部员工适用,,已导入
+,Colombia,哥伦比亚,46471,Maundy Thursday,,拉美,是,全部员工适用,,已导入
+,Colombia,哥伦比亚,46472,Good Friday,,拉美,是,全部员工适用,,已导入
+,Colombia,哥伦比亚,46508,Labour Day,,拉美,是,全部员工适用,,已导入
+,Colombia,哥伦比亚,46517,Ascension Day,,拉美,是,全部员工适用,,已导入
+,Colombia,哥伦比亚,46538,Corpus Christi,,拉美,是,全部员工适用,,已导入
+,Colombia,哥伦比亚,46545,Sacred Heart of Jesus,,拉美,是,全部员工适用,,已导入
+,Colombia,哥伦比亚,46573,Saints Peter and Paul Day,,拉美,是,全部员工适用,,已导入
+,Colombia,哥伦比亚,46580,Our Lady of the Rosary of Chiquinquirá Day,,拉美,是,全部员工适用,,已导入
+,Colombia,哥伦比亚,46588,Independence Day,,拉美,是,全部员工适用,,已导入
+,Colombia,哥伦比亚,46606,Battle of Boyacá,,拉美,是,全部员工适用,,已导入
+,Colombia,哥伦比亚,46615,Assumption of Mary,,拉美,是,全部员工适用,,已导入
+,Colombia,哥伦比亚,46678,The Day of Respect for Cultural Diversity,,拉美,是,全部员工适用,,已导入
+,Colombia,哥伦比亚,46692,All Saints' Day,,拉美,是,全部员工适用,,已导入
+,Colombia,哥伦比亚,46706,Independence of Cartagena,,拉美,是,全部员工适用,,已导入
+,Colombia,哥伦比亚,46729,Immaculate Conception Day,,拉美,是,全部员工适用,,已导入
+,Colombia,哥伦比亚,46746,Christmas Day,,拉美,是,全部员工适用,,已导入
+,Costa Rica,哥斯达黎加,,,,拉美,,,,暂不导入
+,Brazil,巴西,46388,New Year's Day,,拉美,是,全部员工适用,,已导入
+,Brazil,巴西,46472,Good Friday,,拉美,是,全部员工适用,,已导入
+,Brazil,巴西,46498,Tiradentes Day,,拉美,是,全部员工适用,,已导入
+,Brazil,巴西,46508,Labor Day,,拉美,是,全部员工适用,,已导入
+,Brazil,巴西,46534,Corpus Christi,,拉美,是,全部员工适用,,已导入
+,Brazil,巴西,46637,Independence Day,,拉美,是,全部员工适用,,已导入
+,Brazil,巴西,46672,Our Lady of Aparecida / Children's Day,,拉美,是,全部员工适用,,已导入
+,Brazil,巴西,46693,All Souls' Day,,拉美,是,全部员工适用,,已导入
+,Brazil,巴西,46706,Republic Proclamation Day,,拉美,是,全部员工适用,,已导入
+,Brazil,巴西,46711,Black Awareness Day,,拉美,是,全部员工适用,,已导入
+,Brazil,巴西,46746,Christmas Day,,拉美,是,全部员工适用,,已导入
+,Ecuador,厄瓜多尔,46388,New Year's Day,,拉美,是,全部员工适用,,已导入
+,Ecuador,厄瓜多尔,46426,Carnival,,拉美,是,全部员工适用,,已导入
+,Ecuador,厄瓜多尔,46427,Carnival,,拉美,是,全部员工适用,,已导入
+,Ecuador,厄瓜多尔,46472,Good Friday,,拉美,是,全部员工适用,,已导入
+,Ecuador,厄瓜多尔,46507,Day off for Labor Day,,拉美,是,全部员工适用,,已导入
+,Ecuador,厄瓜多尔,46508,Labor Day,,拉美,是,全部员工适用,,已导入
+,Ecuador,厄瓜多尔,46531,The Battle of Pichincha,,拉美,是,全部员工适用,,已导入
+,Ecuador,厄瓜多尔,46608,Day off for Independence Day,,拉美,是,全部员工适用,,已导入
+,Ecuador,厄瓜多尔,46609,Independence Day,,拉美,是,全部员工适用,,已导入
+,Ecuador,厄瓜多尔,46668,Day off for Independence of Guayaquil,,拉美,是,全部员工适用,,已导入
+,Ecuador,厄瓜多尔,46669,Independence of Guayaquil,,拉美,是,全部员工适用,,已导入
+,Ecuador,厄瓜多尔,46692,Day off for All Souls' Day,,拉美,是,全部员工适用,,已导入
+,Ecuador,厄瓜多尔,46693,Day off for Independence of Cuenca,,拉美,是,全部员工适用,,已导入
+,Ecuador,厄瓜多尔,46746,Christmas Day,,拉美,是,全部员工适用,,已导入
+,Guatemala,危地马拉,,,,拉美,,,,暂不导入
+,Venezuela,委内瑞拉,46388,New Year's Day,,拉美,是,全部员工适用,,已导入
+,Venezuela,委内瑞拉,46426,Carnival ,,拉美,是,全部员工适用,,已导入
+,Venezuela,委内瑞拉,46427,Carnival ,,拉美,是,全部员工适用,,已导入
+,Venezuela,委内瑞拉,46471,Maundy Thursday,,拉美,是,全部员工适用,,已导入
+,Venezuela,委内瑞拉,46472,Good Friday,,拉美,是,全部员工适用,,已导入
+,Venezuela,委内瑞拉,46496,Declaration of Independence,,拉美,是,全部员工适用,,已导入
+,Venezuela,委内瑞拉,46508,Labor Day,,拉美,是,全部员工适用,,已导入
+,Venezuela,委内瑞拉,46522,Venezuelan Family Day,,拉美,是,全部员工适用,,已导入
+,Venezuela,委内瑞拉,46562,Carabobo Battle,,拉美,是,全部员工适用,,已导入
+,Venezuela,委内瑞拉,46573,Independence Day,,拉美,是,全部员工适用,,已导入
+,Venezuela,委内瑞拉,46592,Simón Bolívar's Birthday,,拉美,是,全部员工适用,,已导入
+,Venezuela,委内瑞拉,46672,Day of Indigenous Resistance,,拉美,是,全部员工适用,,已导入
+,Venezuela,委内瑞拉,46692,All Saints Day,,拉美,是,全部员工适用,,已导入
+,Venezuela,委内瑞拉,46745,Christmas Eve,,拉美,是,全部员工适用,,已导入
+,Venezuela,委内瑞拉,46746,Christmas Day,,拉美,是,全部员工适用,,已导入
+,Venezuela,委内瑞拉,46752,New Year's Eve,,拉美,是,全部员工适用,,已导入
+,Honduras,洪都拉斯,,,,拉美,,,,暂不导入
+,Dominican Republic,多米尼加,46388,New Year's Day,,拉美,是,全部员工适用,,已导入
+,Dominican Republic,多米尼加,46391,Epiphany / Three Kings Day (moved from Jan 6),,拉美,是,全部员工适用,,已导入
+,Dominican Republic,多米尼加,46408,Our Lady of Altagracia Day,,拉美,是,全部员工适用,,已导入
+,Dominican Republic,多米尼加,46412,Juan Pablo Duarte Day (moved from Jan 26),,拉美,是,全部员工适用,,已导入
+,Dominican Republic,多米尼加,46445,National Independence Day,,拉美,是,全部员工适用,,已导入
+,Dominican Republic,多米尼加,46472,Good Friday,,拉美,是,全部员工适用,,已导入
+,Dominican Republic,多米尼加,46508,Labor Day,,拉美,是,全部员工适用,,已导入
+,Dominican Republic,多米尼加,46534,Corpus Christi,,拉美,是,全部员工适用,,已导入
+,Dominican Republic,多米尼加,46615,Restoration Day,,拉美,是,全部员工适用,,已导入
+,Dominican Republic,多米尼加,46654,Our Lady of Las Mercedes Day,,拉美,是,全部员工适用,,已导入
+,Dominican Republic,多米尼加,46697,Constitution Day,,拉美,是,全部员工适用,,已导入
+,Dominican Republic,多米尼加,46746,Christmas Day,,拉美,是,全部员工适用,,已导入
+,Salvador,萨尔瓦多,,,,拉美,,,,暂不导入
+,Panama,巴拿马,,,,拉美,,,,暂不导入
+,Nicaragua,尼加拉瓜,,,,拉美,,,,暂不导入
+,Russia,俄罗斯,46388,New Year's Day,,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46389,New Year's Day,,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46390,New Year's Day,,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46391,New Year's Day,,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46392,New Year's Day,,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46393,New Year's Day,,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46394,The Nativity of Christ,,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46395,New Year's Day,,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46396,New Year's Day,周六,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46397,New Year's Day,周日,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46439,Defender of the Fatherland Day,周日,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46440,Defender of the Fatherland Day,,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46441,Defender of the Fatherland Day,,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46452,International Women's Day,周六,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46453,International Women's Day,周日,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46454,International Women's Day,,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46508,Spring and Labor Day,周六,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46509,Spring and Labor Day,周日,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46510,Spring and Labor Day,,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46515,Victory Day,周六,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46516,Victory Day,周日,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46517,Victory Day,,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46550,Russia Day,周六,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46551,Russia Day,周日,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46552,Russia Day,,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46695,National Unity Day,,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46696,National Unity Day,,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46697,National Unity Day,周六,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46698,National Unity Day,周日,独联体,是,全部员工适用,,已导入
+,Russia,俄罗斯,46752,New Year's Day,,独联体,是,全部员工适用,,已导入
+,Kazakhstan,哈萨克斯坦,,,,独联体,是,全部员工适用,,暂不导入
+,Uzbekistan,乌兹别克斯坦,,,,独联体,是,全部员工适用,,暂不导入
+,Azerbaijan,阿塞拜疆,,,,独联体,是,全部员工适用,,暂不导入
+,Saudi Arabia,沙特,46440,Founding Day,1 day off,中东,是,全部员工适用,,可导入
+,Saudi Arabia,沙特,46455,Eid Al Fitr,Estimated: 9 – 11 March; Subject to moon sighting，may extend to 12 March if Ramadan completes 30 days,中东,是,全部员工适用,,可导入
+,Saudi Arabia,沙特,46456,Eid Al Fitr,Estimated: 9 – 11 March; Subject to moon sighting，may extend to 12 March if Ramadan completes 30 days,中东,是,全部员工适用,,可导入
+,Saudi Arabia,沙特,46457,Eid Al Fitr,Estimated: 9 – 11 March; Subject to moon sighting，may extend to 12 March if Ramadan completes 30 days,中东,是,全部员工适用,,可导入
+,Saudi Arabia,沙特,46522,Arafah Day & Eid Al Adha,"Estimated:15-18 May,  total 4 days",中东,是,全部员工适用,,可导入
+,Saudi Arabia,沙特,46523,Arafah Day & Eid Al Adha,"Estimated:15-18 May,  total 4 days",中东,是,全部员工适用,,可导入
+,Saudi Arabia,沙特,46524,Arafah Day & Eid Al Adha,"Estimated:15-18 May,  total 4 days",中东,是,全部员工适用,,可导入
+,Saudi Arabia,沙特,46525,Arafah Day & Eid Al Adha,"Estimated:15-18 May,  total 4 days",中东,是,全部员工适用,,可导入
+,Saudi Arabia,沙特,46653,Saudi National Day,1 day off,中东,是,全部员工适用,,可导入
+,United Arab Emirates,阿联酋,46388,New Year,1 day off,中东,是,全部员工适用,,可导入
+,United Arab Emirates,阿联酋,46455,Did Al Fitr,Estimated: 9 – 11 March; Subject to moon sighting，may extend to 12 March if Ramadan completes 30 days,中东,是,全部员工适用,,可导入
+,United Arab Emirates,阿联酋,46456,Did Al Fitr,Estimated: 9 – 11 March; Subject to moon sighting，may extend to 12 March if Ramadan completes 30 days,中东,是,全部员工适用,,可导入
+,United Arab Emirates,阿联酋,46457,Did Al Fitr,Estimated: 9 – 11 March; Subject to moon sighting，may extend to 12 March if Ramadan completes 30 days,中东,是,全部员工适用,,可导入
+,United Arab Emirates,阿联酋,46522,Arafah Day,Estimated: 15 May,中东,是,全部员工适用,,可导入
+,United Arab Emirates,阿联酋,46523,Eid Al Adha,Estimated: 16 – 18 May，Arafah Day + Eid Al Adha total 4 days,中东,是,全部员工适用,,可导入
+,United Arab Emirates,阿联酋,46524,Eid Al Adha,Estimated: 16 – 18 May，Arafah Day + Eid Al Adha total 4 days,中东,是,全部员工适用,,可导入
+,United Arab Emirates,阿联酋,46525,Eid Al Adha,Estimated: 16 – 18 May，Arafah Day + Eid Al Adha total 4 days,中东,是,全部员工适用,,可导入
+,United Arab Emirates,阿联酋,46544,Hijri New Year,Estimated: 6 June (Sunday)，Subject to moon sighting,中东,是,全部员工适用,,可导入
+,United Arab Emirates,阿联酋,46613,Mawlid Al Nabawi (Prophet’s Birthday),Estimated: 14 August (Saturday)，Subject to moon sighting,中东,是,全部员工适用,,可导入
+,United Arab Emirates,阿联酋,46723,Eid Al Etihad (UAE National Day),"2 – 3 December (Thursday, Friday)",中东,是,全部员工适用,,可导入
+,United Arab Emirates,阿联酋,46724,Eid Al Etihad (UAE National Day),"2 – 3 December (Thursday, Friday)",中东,是,全部员工适用,,可导入
+,Kuwait,科威特,46390,New Year (substitute date),"Official substitute date instead of 1 January, 1 day off",中东,是,全部员工适用,,可导入
+,Kuwait,科威特,46394,Isra and Mi’raj (substitute date),"Official substitute date instead of 5 January, 1 day off",中东,是,全部员工适用,,可导入
+,Kuwait,科威特,46443,National Day,1 day off,中东,是,全部员工适用,,可导入
+,Kuwait,科威特,46444,Liberation Day,1 day off,中东,是,全部员工适用,,可导入
+,Kuwait,科威特,46455,Eid Al Fitr,Estimated: 9 – 11 March; Subject to moon sighting，may extend to 12 March if Ramadan completes 30 days,中东,是,全部员工适用,,可导入
+,Kuwait,科威特,46456,Eid Al Fitr,Estimated: 9 – 11 March; Subject to moon sighting，may extend to 12 March if Ramadan completes 30 days,中东,是,全部员工适用,,可导入
+,Kuwait,科威特,46457,Eid Al Fitr,Estimated: 9 – 11 March; Subject to moon sighting，may extend to 12 March if Ramadan completes 30 days,中东,是,全部员工适用,,可导入
+,Kuwait,科威特,46522,Arafah Day,Estimated: 15 May,中东,是,全部员工适用,,可导入
+,Kuwait,科威特,46523,Eid Al Adha,Estimated: 16 – 18 May，Arafah Day + Eid Al Adha total 4 days,中东,是,全部员工适用,,可导入
+,Kuwait,科威特,46524,Eid Al Adha,Estimated: 16 – 18 May，Arafah Day + Eid Al Adha total 4 days,中东,是,全部员工适用,,可导入
+,Kuwait,科威特,46525,Eid Al Adha,Estimated: 16 – 18 May，Arafah Day + Eid Al Adha total 4 days,中东,是,全部员工适用,,可导入
+,Kuwait,科威特,46544,Hijri New Year,Estimated: 6 June (Sunday)，Subject to moon sighting,中东,是,全部员工适用,,可导入
+,Kuwait,科威特,46613,Mawlid Al Nabawi (Prophet’s Birthday),Estimated: 14 August (Saturday)，Subject to moon sighting,中东,是,全部员工适用,,可导入
+,Turkey,土耳其,46388,New Year's Day,,中东,是,全部员工适用,,已导入,,,,,,,,,,
+,Turkey,土耳其,46454,Eve of Ramadan Feast ,(half-day from 13:00),中东,是,全部员工适用,,已导入,,,,,,,,,,
+,Turkey,土耳其,46455,Ramadan Feast,,中东,是,全部员工适用,,已导入,,,,,,,,,,
+,Turkey,土耳其,46456,Ramadan Feast,,中东,是,全部员工适用,,已导入,,,,,,,,,,
+,Turkey,土耳其,46457,Ramadan Feast,,中东,是,全部员工适用,,已导入,,,,,,,,,,
+,Turkey,土耳其,46500,National Sovereignty and Children's Day,,中东,是,全部员工适用,,已导入,,,,,,,,,,
+,Turkey,土耳其,46508,Labour and Solidarity Day,,中东,是,全部员工适用,,已导入,,,,,,,,,,
+,Turkey,土耳其,46522,Eve of Sacrifice Feast ,(half-day from 13:00),中东,是,全部员工适用,,已导入,,,,,,,,,,
+,Turkey,土耳其,46523,Sacrifice Feast,,中东,是,全部员工适用,,已导入,,,,,,,,,,
+,Turkey,土耳其,46524,Sacrifice Feast,,中东,是,全部员工适用,,已导入,,,,,,,,,,
+,Turkey,土耳其,46525,Sacrifice Feast,,中东,是,全部员工适用,,已导入,,,,,,,,,,
+,Turkey,土耳其,46526,"Sacrifice Feast, Day 4 / Commemoration of Atatürk, Youth and Sports Day",,中东,是,全部员工适用,,已导入,,,,,,,,,,
+,Turkey,土耳其,46583,Democracy and National Unity Day,,中东,是,全部员工适用,,已导入,,,,,,,,,,
+,Turkey,土耳其,46629,Victory Day,,中东,是,全部员工适用,,已导入,,,,,,,,,,
+,Turkey,土耳其,46688,Eve of Republic Day ,(half-day from 13:00),中东,是,全部员工适用,,已导入,,,,,,,,,,
+,Turkey,土耳其,46689,Republic Day,,中东,是,全部员工适用,,已导入,,,,,,,,,,
+,Iraq,伊拉克,46388,New Year’s Day ,,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46393,Iraqi Army Day,,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46455,Eid al-Fitr,,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46456,Eid al-Fitr,,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46457,Eid al-Fitr,,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46467,"Commemoration of Ba’ath 
+Regime Crimes / Halabja",,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46467,Nowruz,,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46508,International Labour Day ,,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46526,Eid al-Adha ,,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46527,Eid al-Adha ,,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46528,Eid al-Adha ,,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46529,Eid al-Adha,,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46531,Eid al-Ghadeer ,,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46544,Islamic New Year ,,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46553,Ashura ,,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46613,"Prophet Muhammad’s 
+Birthday ",,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46451,Kurdistan Uprising Day,待确认,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46457,March 11 Agreement Anniversary,待确认,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46460,Mustafa Barzani's Birthday,待确认,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46468,Additional Nawroz days,待确认,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46469,Additional Nawroz days,待确认,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46478,Assyrian New Year (Akito),待确认,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46486,Baghdad Liberation Day,待确认,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46582,July 14 Revolution Day,待确认,中东,是,全部员工适用,,暂不导入
+,Iraq,伊拉克,46746,Christmas Day,待确认,中东,是,全部员工适用,,暂不导入
+,Qatar,卡塔尔,46456,Eid Al-Fitr,,中东,是,全部员工适用,,已导入
+,Qatar,卡塔尔,46457,Eid Al-Fitr,,中东,是,全部员工适用,,已导入
+,Qatar,卡塔尔,46458,Eid Al-Fitr,,中东,是,全部员工适用,,已导入
+,Qatar,卡塔尔,46524,Eid Al-Adha,,中东,是,全部员工适用,,已导入
+,Qatar,卡塔尔,46525,Eid Al-Adha,,中东,是,全部员工适用,,已导入
+,Qatar,卡塔尔,46526,Eid Al-Adha,,中东,是,全部员工适用,,已导入
+,Qatar,卡塔尔,46739,Qatar National Day,,中东,是,全部员工适用,,已导入
+,Oman,阿曼,46392,Isra and Mi'raj,,中东,是,全部员工适用,,已导入
+,Oman,阿曼,46398,Sultan's Accession Day,,中东,是,全部员工适用,,已导入
+,Oman,阿曼,46456,Eid al-Fitr,,中东,是,全部员工适用,,已导入
+,Oman,阿曼,46457,Eid al-Fitr,,中东,是,全部员工适用,,已导入
+,Oman,阿曼,46458,Eid al-Fitr,,中东,是,全部员工适用,,已导入
+,Oman,阿曼,46459,Eid al-Fitr,,中东,是,全部员工适用,,已导入
+,Oman,阿曼,46523,Arafat Day and Eid al-Adha,,中东,是,全部员工适用,,已导入
+,Oman,阿曼,46524,Arafat Day and Eid al-Adha,,中东,是,全部员工适用,,已导入
+,Oman,阿曼,46525,Arafat Day and Eid al-Adha,,中东,是,全部员工适用,,已导入
+,Oman,阿曼,46526,Arafat Day and Eid al-Adha,,中东,是,全部员工适用,,已导入
+,Oman,阿曼,46527,Arafat Day and Eid al-Adha,,中东,是,全部员工适用,,已导入
+,Oman,阿曼,46544,Islamic New Year,,中东,是,全部员工适用,,已导入
+,Oman,阿曼,46614,Prophet's Birthday,,中东,是,全部员工适用,,已导入
+,Oman,阿曼,46711,National Day,,中东,是,全部员工适用,,已导入
+,Oman,阿曼,46712,National Day,,中东,是,全部员工适用,,已导入
+,Oman,阿曼,46747,Isra and Mi'raj,,中东,是,全部员工适用,,已导入
+,Jordan,约旦,46388,New Year's Day,,中东,是,全部员工适用,,已导入
+,Jordan,约旦,46455,Eid al-Fitr,,中东,是,全部员工适用,,已导入
+,Jordan,约旦,46456,Eid al-Fitr Holiday,,中东,是,全部员工适用,,已导入
+,Jordan,约旦,46457,Eid al-Fitr Holiday,,中东,是,全部员工适用,,已导入
+,Jordan,约旦,46458,Eid al-Fitr Holiday,,中东,是,全部员工适用,,已导入
+,Jordan,约旦,46508,Labour Day,,中东,是,全部员工适用,,已导入
+,Jordan,约旦,46522,Arafah,,中东,是,全部员工适用,,已导入
+,Jordan,约旦,46523,Eid al-Adha,,中东,是,全部员工适用,,已导入
+,Jordan,约旦,46524,Eid al-Adha Holiday,,中东,是,全部员工适用,,已导入
+,Jordan,约旦,46525,Eid al-Adha Holiday,,中东,是,全部员工适用,,已导入
+,Jordan,约旦,46526,Eid al-Adha Holiday,,中东,是,全部员工适用,,已导入
+,Jordan,约旦,46532,Independence Day,,中东,是,全部员工适用,,已导入
+,Jordan,约旦,46544,Muharram / New Year,,中东,是,全部员工适用,,已导入
+,Jordan,约旦,46613,Prophet's Birthday,,中东,是,全部员工适用,,已导入
+,Jordan,约旦,46746,Christmas Day,,中东,是,全部员工适用,,已导入
+,Pakistan,巴基斯坦,46423,Kashmir Solidarity Day,,中东,是,全部员工适用,,已导入
+,Pakistan,巴基斯坦,46456,Eid-ul-Fitr (Expected – subject to moon sighting),,中东,是,全部员工适用,,已导入
+,Pakistan,巴基斯坦,46457,Eid-ul-Fitr Holiday (Expected – subject to moon sighting),,中东,是,全部员工适用,,已导入
+,Pakistan,巴基斯坦,46458,Eid-ul-Fitr Holiday (Expected – subject to moon sighting) [Note: Overlaps with projected Basant Day 1 in Lahore],,中东,是,全部员工适用,,已导入
+,Pakistan,巴基斯坦,46469,Pakistan Day,,中东,是,全部员工适用,,已导入
+,Pakistan,巴基斯坦,46508,Labour Day,,中东,是,全部员工适用,,已导入
+,Pakistan,巴基斯坦,46524,Eid-ul-Adha (Expected – subject to moon sighting),,中东,是,全部员工适用,,已导入
+,Pakistan,巴基斯坦,46525,Eid-ul-Adha Holiday (Expected – subject to moon sighting),,中东,是,全部员工适用,,已导入
+,Pakistan,巴基斯坦,46526,Eid-ul-Adha Holiday (Expected – subject to moon sighting),,中东,是,全部员工适用,,已导入
+,Pakistan,巴基斯坦,46535,Youm-e-Takbeer [Expected – Subject to Official 2027 Gazette Notification],,中东,是,全部员工适用,,已导入
+,Pakistan,巴基斯坦,46552,Ashura – 9th Muharram (Expected – subject to moon sighting),,中东,是,全部员工适用,,已导入
+,Pakistan,巴基斯坦,46553,Ashura – 10th Muharram (Expected – subject to moon sighting),,中东,是,全部员工适用,,已导入
+,Pakistan,巴基斯坦,46613,Independence Day,,中东,是,全部员工适用,,已导入
+,Pakistan,巴基斯坦,46614,Eid Milad-un-Nabi (Expected – 12 Rabi-ul-Awwal; subject to moon sighting),,中东,是,全部员工适用,,已导入
+,Pakistan,巴基斯坦,46700,Allama Iqbal Day,,中东,是,全部员工适用,,已导入
+,Pakistan,巴基斯坦,46746,Quaid-e-Azam Day / Christmas Day (for Christians),,中东,是,全部员工适用,,已导入
+,Pakistan,巴基斯坦,46747,Day After Christmas (for Christians only – subject to official notification),,中东,是,部分员工适用,基督教员工适用,已导入
+,Morocco,摩洛哥,46388,New Year's Day,,非洲,是,全部员工适用,,已导入
+,Morocco,摩洛哥,46398,Independence Manifesto Day,,非洲,是,全部员工适用,,已导入
+,Morocco,摩洛哥,46401,Amazigh New Year (Yennayer 2977),,非洲,是,全部员工适用,,已导入
+,Morocco,摩洛哥,46508,Labour Day,,非洲,是,全部员工适用,,已导入
+,Morocco,摩洛哥,46598,Throne Day,,非洲,是,全部员工适用,,已导入
+,Morocco,摩洛哥,46613,Oued Ed-Dahab Recovery Day,,非洲,是,全部员工适用,,已导入
+,Morocco,摩洛哥,46619,Revolution of the King and the People Day,,非洲,是,全部员工适用,,已导入
+,Morocco,摩洛哥,46620,Youth Day,,非洲,是,全部员工适用,,已导入
+,Morocco,摩洛哥,46691,Unity Day,,非洲,是,全部员工适用,,已导入
+,Morocco,摩洛哥,46697,Green March Anniversary,,非洲,是,全部员工适用,,已导入
+,Morocco,摩洛哥,46709,Independence Day,,非洲,是,全部员工适用,,已导入
+,South Africa,南非,,,,非洲,,,,暂不导入
+,Kenya,肯尼亚,,,,非洲,,,,暂不导入
+,Tanzania,坦桑尼亚,,,,非洲,,,,暂不导入
+,Nigeria,尼日利亚,,,,非洲,,,,暂不导入
+,Egypt,埃及,,,,非洲,,,,暂不导入
+,Tunisia,突尼斯,46388,New Year's Day,,非洲,是,全部员工适用,,已导入
+,Tunisia,突尼斯,46466,Independence Day,,非洲,是,全部员工适用,,已导入
+,Tunisia,突尼斯,46486,Martyrs' Day,,非洲,是,全部员工适用,,已导入
+,Tunisia,突尼斯,46508,Labour Day,,非洲,是,全部员工适用,,已导入
+,Tunisia,突尼斯,46593,Republic Day,,非洲,是,全部员工适用,,已导入
+,Tunisia,突尼斯,46612,Women's Day,,非洲,是,全部员工适用,,已导入
+,Tunisia,突尼斯,46675,Evacuation Day,,非洲,是,全部员工适用,,已导入
+,Tunisia,突尼斯,46738,Revolution Day,,非洲,是,全部员工适用,,已导入
+,Mozambique,莫桑比克,,,,非洲,,,,暂不导入
+Thailand Hodiday Calendar 2027,Thailand,泰国,46388,New Year's Day,,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Thailand Hodiday Calendar 2027,Thailand,泰国,46423,Chinese New Year,,东南亚,否,全部员工适用,,已导入,,,,,,,,,,
+Thailand Hodiday Calendar 2027,Thailand,泰国,46440,Substitution for Makha Bucha Day,,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Thailand Hodiday Calendar 2027,Thailand,泰国,46483,Chakri Memorial Day,,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Thailand Hodiday Calendar 2027,Thailand,泰国,46490,Songkran Festival,,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Thailand Hodiday Calendar 2027,Thailand,泰国,46491,Songkran Festival,,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Thailand Hodiday Calendar 2027,Thailand,泰国,46492,Songkran Festival,,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Thailand Hodiday Calendar 2027,Thailand,泰国,46510,Substitution for National Labor Day,,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Thailand Hodiday Calendar 2027,Thailand,泰国,46511,Coronation Day,,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Thailand Hodiday Calendar 2027,Thailand,泰国,46541,H.M. Queen Suthida Bajrasudhabimalalakshana's Birthday,,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Thailand Hodiday Calendar 2027,Thailand,泰国,46587,Substitution for Asarnha Bucha Day,,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Thailand Hodiday Calendar 2027,Thailand,泰国,46596,H.M. King Maha Vajiralongkorn Phravajiraklachaoyuhua's Birthday,,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Thailand Hodiday Calendar 2027,Thailand,泰国,46611,H.M. Queen Sirikit the Queen Mother's Birthday and Mother's Day,,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Thailand Hodiday Calendar 2027,Thailand,泰国,46673,H.M. King Bhumibol Adulyadej the Great Memorial Day,,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Thailand Hodiday Calendar 2027,Thailand,泰国,46685,Substitution for H.M. King Chulalongkorn the Great Memorial Day,,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Thailand Hodiday Calendar 2027,Thailand,泰国,46727,"Substitution for H.M. King Bhumibol Adulyadej the Great's Birthday, National Day and Father's Birthday",,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+Thailand Hodiday Calendar 2027,Thailand,泰国,46751,Special Holiday,,东南亚,否,全部员工适用,,已导入,,,,,,,,,,
+Thailand Hodiday Calendar 2027,Thailand,泰国,46752,New Year's Eve,,东南亚,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46388,New Year's Day,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46389,New Year's Day,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46390,New Year's Day,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46423,Spring Festival,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46424,Spring Festival,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46425,Spring Festival,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46426,Spring Festival,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46427,Spring Festival,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46428,Spring Festival,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46429,Spring Festival,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46430,Spring Festival,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46431,Spring Festival,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46480,Qingming Festival,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46481,Qingming Festival,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46482,Qingming Festival,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46508,Labor Day,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46509,Labor Day,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46510,Labor Day,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46511,Labor Day,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46512,Labor Day,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46547,Dragon Boat Festival,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46645,Mid-Autumn Festival,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46661,National Day,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46662,National Day,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46663,National Day,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46664,National Day,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46665,National Day,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46666,National Day,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
+,Chinese mainland,中国大陆,46667,National Day,,中国大陆,是,全部员工适用,,已导入,,,,,,,,,,
