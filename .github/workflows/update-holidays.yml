@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: holiday-atlas-weekly-refresh
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -22,6 +26,8 @@ jobs:
           python-version: "3.x"
 
       - name: Fetch the Feishu worksheet
+        id: fetch
+        continue-on-error: true
         env:
           FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
           FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
@@ -31,16 +37,75 @@ jobs:
         run: python fetch-feishu-holidays.py data/holiday-database-2027-feishu.csv
 
       - name: Generate the 2027 static database
+        id: generate
+        if: steps.fetch.outcome == 'success'
         run: python sync-holiday-data.py data/holiday-database-2027-feishu.csv holiday-data-2027.js
 
-      - name: Record the scheduled refresh time
-        run: echo "Refresh completed at $(TZ=Asia/Shanghai date '+%Y-%m-%dT%H:%M:%S%z')" > data/last-refresh.txt
+      - name: Record the scheduled refresh heartbeat
+        if: always()
+        env:
+          FETCH_OUTCOME: ${{ steps.fetch.outcome }}
+          GENERATE_OUTCOME: ${{ steps.generate.outcome }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_NUMBER: ${{ github.run_number }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import re
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          china_tz = timezone(timedelta(hours=8))
+          refreshed_at = datetime.now(china_tz).isoformat(timespec="seconds")
+          fetch_outcome = os.environ.get("FETCH_OUTCOME", "unknown")
+          generate_outcome = os.environ.get("GENERATE_OUTCOME", "skipped")
+          status = "success" if fetch_outcome == "success" and generate_outcome == "success" else "failed"
+          payload = {
+              "refreshed_at": refreshed_at,
+              "status": status,
+              "fetch_outcome": fetch_outcome,
+              "generate_outcome": generate_outcome,
+              "event": os.environ.get("EVENT_NAME", "unknown"),
+              "run_id": os.environ.get("RUN_ID", ""),
+              "run_number": os.environ.get("RUN_NUMBER", ""),
+          }
+          serialized = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+          Path("refresh-status.js").write_text(
+              f"window.HOLIDAY_REFRESH_STATUS={serialized};\n",
+              encoding="utf-8",
+          )
+          Path("data/last-refresh.txt").write_text(
+              f"{refreshed_at} status={status} run_id={payload['run_id']}\n",
+              encoding="utf-8",
+          )
+          cache_version = f"refresh-{payload['run_id']}-{payload['run_number']}"
+          index_path = Path("index.html")
+          index_html = index_path.read_text(encoding="utf-8")
+          index_html = re.sub(
+              r"(\.(?:js))\?v=[^\"']+",
+              rf"\1?v={cache_version}",
+              index_html,
+          )
+          index_path.write_text(index_html, encoding="utf-8")
+          print(serialized)
 
       - name: Commit and push changes
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/holiday-database-2027-feishu.csv holiday-data-2027.js data/last-refresh.txt
-          git diff --cached --quiet && exit 0
-          git commit -m "Update 2027 holiday data from Feishu"
-          git push
+          git add data/holiday-database-2027-feishu.csv holiday-data-2027.js data/last-refresh.txt refresh-status.js index.html
+          if git diff --cached --quiet; then
+            echo "No refresh files changed."
+          else
+            git commit -m "Refresh 2027 holiday data heartbeat"
+            git push
+          fi
+
+      - name: Fail when the data sync failed
+        if: steps.fetch.outcome != 'success' || steps.generate.outcome != 'success'
+        run: |
+          echo "The weekly refresh heartbeat was recorded, but the Feishu data sync failed."
+          exit 1
