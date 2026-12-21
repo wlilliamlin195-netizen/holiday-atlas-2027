@@ -33,11 +33,14 @@ jobs:
       - name: Generate the 2027 static database
         run: python sync-holiday-data.py data/holiday-database-2027-feishu.csv holiday-data-2027.js
 
+      - name: Record the scheduled refresh time
+        run: echo "Refresh completed at $(TZ=Asia/Shanghai date '+%Y-%m-%dT%H:%M:%S%z')" > data/last-refresh.txt
+
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/holiday-database-2027-feishu.csv holiday-data-2027.js
+          git add data/holiday-database-2027-feishu.csv holiday-data-2027.js data/last-refresh.txt
           git diff --cached --quiet && exit 0
           git commit -m "Update 2027 holiday data from Feishu"
           git push
