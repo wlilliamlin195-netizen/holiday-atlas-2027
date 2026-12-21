@@ -1,0 +1,1 @@
+window.HOLIDAY_REFRESH_STATUS={};

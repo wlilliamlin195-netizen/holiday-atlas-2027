@@ -162,7 +162,8 @@ function updateStaticCounts() {
   document.querySelectorAll("[data-year]").forEach((element) => {
     element.textContent = YEAR;
   });
-  const refreshed = String(DB.metadata.refreshed_at || DB.metadata.generated_at || DB.metadata.updated_date || "");
+  const refreshStatus = window.HOLIDAY_REFRESH_STATUS || {};
+  const refreshed = String(refreshStatus.refreshed_at || DB.metadata.refreshed_at || DB.metadata.generated_at || DB.metadata.updated_date || "");
   const match = refreshed.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
   const dateOnly = refreshed.slice(0, 10).match(/^(\d{4})-(\d{2})-(\d{2})$/);
   const label = match

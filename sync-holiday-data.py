@@ -11,6 +11,9 @@ from zoneinfo import ZoneInfo
 
 
 YEAR = 2027
+STATUS_HEADER = "SF System Maintainance Status"
+IMPORTED_STATUS = "已导入"
+STATUS_COLUMN_INDEX = 10  # Column K, zero-based.
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 REL_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 PACKAGE_REL_NS = "http://schemas.openxmlformats.org/package/2006/relationships"
@@ -233,8 +236,16 @@ def build_database(workbook_path):
         if "Country" in row and "Date" in row and "Holiday Name" in row
     )
     headers = [str(value).strip() for value in rows[header_index]]
+    if (
+        len(headers) <= STATUS_COLUMN_INDEX
+        or headers[STATUS_COLUMN_INDEX] != STATUS_HEADER
+    ):
+        raise ValueError(
+            f"Expected {STATUS_HEADER!r} in worksheet column K (index {STATUS_COLUMN_INDEX})."
+        )
     parsed = []
     excluded = {
+        "not_imported": 0,
         "non_2027_date": 0,
         "temporary": 0,
         "invalid": 0,
@@ -244,6 +255,10 @@ def build_database(workbook_path):
     for values in rows[header_index + 1:]:
         padded = values + [""] * max(0, len(headers) - len(values))
         source = {headers[index]: padded[index] for index in range(len(headers)) if headers[index]}
+        status = str(values[STATUS_COLUMN_INDEX]).strip() if len(values) > STATUS_COLUMN_INDEX else ""
+        if status != IMPORTED_STATUS:
+            excluded["not_imported"] += 1
+            continue
         country = str(source.get("Country", "")).strip()
         holiday_name = str(source.get("Holiday Name", "")).strip()
         date_value = str(source.get("Date", "")).strip()
@@ -257,10 +272,6 @@ def build_database(workbook_path):
             continue
         if not date.startswith(f"{YEAR}-"):
             excluded["non_2027_date"] += 1
-            continue
-        status = str(source.get("SF System Maintainance Status", "")).strip()
-        if status == "暂不导入":
-            excluded["temporary"] += 1
             continue
         country_id = COUNTRY_IDS.get(country)
         if not country_id:
